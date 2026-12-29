@@ -1,0 +1,4 @@
+#include "Generated.xcconfig"
+// The engine is built for 64-bit ARM only, so no simulator on Intel Macs.
+EXCLUDED_ARCHS[sdk=iphonesimulator*] = i386 x86_64
+#include? "Signing.xcconfig"
