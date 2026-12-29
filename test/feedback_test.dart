@@ -91,6 +91,10 @@ void main() {
     expect(FeedbackOutbox.systemText('ios', 'Version 26.0.1 (Build 23A355)'), 'iOS 26.0.1');
   });
 
+  test("leaves out the name of an Android build, which can hold the phone's model", () {
+    expect(FeedbackOutbox.systemText('android', 'AP3A.240905.015.S928BXXU4'), 'Android');
+  });
+
   test('starts empty when its file is damaged', () {
     File('${folder.path}/feedback.json').writeAsStringSync('[{"id":');
     expect(open().waiting, 0);

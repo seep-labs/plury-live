@@ -25,6 +25,7 @@ Future<void> main() async {
   final feedback = FeedbackOutbox(
     File('${support.path}/feedback.json'),
     appVersion: '${app.version} (${app.buildNumber})',
+    system: Platform.isAndroid ? await FeedbackOutbox.androidSystem() : null,
   );
   // What the user sent without a connection.
   unawaited(feedback.sendWaiting());

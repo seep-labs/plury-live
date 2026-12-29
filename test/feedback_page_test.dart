@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:plury_live/catalog.dart';
@@ -91,5 +92,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(outbox.sent.single.spoken, isNull);
     expect(find.textContaining('Saved on your phone'), findsOneWidget);
+  });
+
+  testWidgets('Android is named by its version alone', (tester) async {
+    const channel = MethodChannel('app.plury.live/system');
+    final messenger = tester.binding.defaultBinaryMessenger;
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+    messenger.setMockMethodCallHandler(channel, (call) async => call.method == 'androidVersion' ? '16' : null);
+    expect(await FeedbackOutbox.androidSystem(), 'Android 16');
+    messenger.setMockMethodCallHandler(channel, (call) async => throw PlatformException(code: 'no'));
+    expect(await FeedbackOutbox.androidSystem(), 'Android');
+    messenger.setMockMethodCallHandler(channel, (call) async => throw MissingPluginException());
+    expect(await FeedbackOutbox.androidSystem(), 'Android');
   });
 }

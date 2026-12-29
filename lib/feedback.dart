@@ -5,6 +5,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 
 import 'catalog.dart';
 
@@ -96,13 +97,25 @@ class FeedbackOutbox extends ChangeNotifier {
 
   int get waiting => _waiting.length;
 
+  /// Android's version as people know it, such as "Android 16", or only "Android" when the phone does not tell.
+  static Future<String> androidSystem() async {
+    try {
+      final version = await const MethodChannel('app.plury.live/system').invokeMethod<String>('androidVersion');
+      if (version != null && version.isNotEmpty) return 'Android $version';
+    } on Exception catch (e) {
+      debugPrint('The Android version is unknown: $e');
+    }
+    return 'Android';
+  }
+
   static String _phoneSystem() => systemText(Platform.operatingSystem, Platform.operatingSystemVersion);
 
   /// Such as "iOS 27.3". iPhones give their version as "Version 27.3 (Build 24D60)".
   @visibleForTesting
   static String systemText(String name, String version) => switch (name) {
     'ios' => 'iOS ${RegExp(r'\d+(\.\d+)*').firstMatch(version)?[0] ?? version}',
-    'android' => 'Android $version',
+    // Dart gives the build's name, which can hold the phone's model. See [androidSystem].
+    'android' => 'Android',
     _ => '$name $version',
   };
 
