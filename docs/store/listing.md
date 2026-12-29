@@ -1,0 +1,55 @@
+# Store texts
+
+Drafts for the App Store and Google Play. The number after a field is the store's limit in characters.
+
+## Both stores
+
+**Name** (30): Plury Live
+
+**Description** (4,000):
+
+Speak in your language and read it in another one while you are still talking. Plury Live works without the internet, so it is there on the plane, in the mountains and wherever your connection is not.
+
+MADE FOR THE ROAD
+Download your languages once, at home or at the hotel. From then on you can translate without a connection and without roaming costs.
+
+SEE IT WHILE YOU SPEAK
+The translation appears as you talk and gets better with every word. Show it to the person in front of you, and make the text larger with one tap.
+
+YOUR WORDS STAY WITH YOU
+Your voice is turned into text and translated on your phone. Nothing you say is saved by the app or sent to anyone. No account, no ads, no analytics.
+
+MORE THAN 50 LANGUAGES
+Speak or read Arabic, Chinese, Dutch, English, French, German, Greek, Hindi, Italian, Japanese, Korean, Persian, Polish, Portuguese, Russian, Spanish, Swedish, Turkish, Ukrainian, Vietnamese and many more. A few languages can be read but not spoken.
+
+GOOD TO KNOW
+• Each language needs a download before its first use. The app shows the size first.
+• You can delete languages at any time.
+• The app shows translations as text. It does not read them aloud.
+• Automatic translations can be wrong. Please do not rely on them for medical, legal or safety matters.
+
+Plury Live is free software. Its source code is public.
+
+## App Store
+
+**Subtitle** (30): Offline speech translator
+
+**Promotional text** (170): Speak, and read it in another language while you are still talking. No internet needed once your languages are downloaded.
+
+**Keywords** (100): voice,travel,interpreter,language,conversation,text,subtitles,trip,abroad,private,transcribe,speak
+
+**Category**: Travel. Second category: Utilities
+
+**Privacy policy address**: [TO BE ADDED: public address of docs/privacy.md]
+
+**Support address**: [TO BE ADDED]
+
+## Google Play
+
+**Short description** (80): Speak and read it in another language as you talk. Works without the internet.
+
+**Category**: Travel & Local
+
+**Privacy policy address**: the same as in the App Store
+
+**Contact email**: [TO BE ADDED]
