@@ -1,0 +1,38 @@
+# Build output and tooling
+build/
+target/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+*.apk
+*.aab
+DerivedData/
+xcuserdata/
+.DS_Store
+
+# Models are downloaded by the app
+*.tzf
+*.tzf.gz
+*.onnx
+/models/
+
+# Local configuration and secrets: never commit
+local.properties
+.env
+.env.*
+*.jks
+*.keystore
+*.pem
+*.p8
+*.p12
+*.mobileprovision
+
+# Flutter
+.dart_tool/
+.flutter-plugins-dependencies
+*.log
+
+# Fetched by tool/fetch_engine.sh
+/third_party/translations/
+/third_party/pcre2/

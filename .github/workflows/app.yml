@@ -1,0 +1,52 @@
+name: App
+
+# Started by hand only.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.50.4
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Flutter
+        run: tool/install_flutter.sh
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y ninja-build libopenblas-dev
+      - name: Fetch the translation engine
+        run: tool/fetch_engine.sh
+      - run: flutter pub get
+      - run: dart format --output none --set-exit-if-changed hook lib test
+      - run: dart analyze --fatal-infos hook lib test
+      - name: Test, with real models
+        run: flutter test
+        env:
+          PLURY_LIVE_MODELS: ${{ runner.temp }}/models
+
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Flutter
+        run: tool/install_flutter.sh
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y ninja-build && rustup target add aarch64-linux-android
+      - name: Fetch the translation engine
+        run: tool/fetch_engine.sh
+      - run: flutter build apk --release --target-platform android-arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plury-live-android
+          path: build/app/outputs/flutter-apk/app-release.apk
