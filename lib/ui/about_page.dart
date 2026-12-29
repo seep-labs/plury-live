@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'brand.dart';
+import 'privacy_page.dart';
 
 /// Adds the app's own licence, and those of the engines and models, to Flutter's list.
 void registerLicenses() => LicenseRegistry.addLicense(() async* {
@@ -45,6 +46,11 @@ class AboutPage extends StatelessWidget {
             style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant, height: 1.45),
           ),
           const SizedBox(height: 24),
+          OutlinedButton(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PrivacyPage())),
+            child: const Text('Privacy policy'),
+          ),
+          const SizedBox(height: 12),
           OutlinedButton(
             onPressed: () => showLicensePage(context: context, applicationName: 'Plury Live'),
             child: const Text('Licences'),
