@@ -68,4 +68,4 @@ If the app starts to handle data differently, this policy will change with it. T
 
 ## Contact
 
-Questions about privacy: [contact.us@seeplabs.com](mailto:contact.us@seeplabs.com)
+Questions about privacy: [contact.us@plury.app](mailto:contact.us@plury.app)
