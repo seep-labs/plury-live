@@ -96,6 +96,11 @@ PLIST
   xcodebuild -exportArchive -archivePath "$archive" -exportOptionsPlist export.plist -exportPath ipa -allowProvisioningUpdates
   mkdir unpacked
   unzip -q ipa/*.ipa -d unpacked
+  # Apple's certificate in the signature names its holder. Check this copy without the signature.
+  app=$(echo unpacked/Payload/*.app)
+  for part in "$app"/Frameworks/*.framework "$app"; do codesign --remove-signature "$part"; done
+  find unpacked -name _CodeSignature -prune -exec rm -rf {} +
+  rm "$app/embedded.mobileprovision"
   check unpacked
   cp ipa/*.ipa "$out/"
 fi
