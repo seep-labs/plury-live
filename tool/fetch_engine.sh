@@ -34,6 +34,7 @@ for name in nccl fbgemm simple-websocket-server onnxjs; do
   git -C translations config "submodule.inference/marian/src/3rd_party/$name.update" none
 done
 git -C translations/$marian/ruy config submodule.googletest.update none
-# Lets Apple's compiler build the engine, and lets iPhones newer than the 12 use their fast multiplication.
-patch -s -p1 -d translations < ../tool/engine_apple.patch
+# Lets Apple's compiler build the engine, lets iPhones newer than the 12 use their fast multiplication, and keeps the
+# folder names of the computer that builds the app out of it.
+patch -s -p1 -d translations < ../tool/engine.patch
 echo "Engine source is ready in third_party/"

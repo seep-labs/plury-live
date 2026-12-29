@@ -33,6 +33,23 @@ index b079ea6..6242ce8 100644
  #        define fdopen(fd,mode) NULL /* No fdopen() */
  #      endif
  #    endif
+diff --git a/inference/marian-fork/src/common/build_info.cpp.in b/inference/marian-fork/src/common/build_info.cpp.in
+index b8d12e8..b1a2b02 100644
+--- a/inference/marian-fork/src/common/build_info.cpp.in
++++ b/inference/marian-fork/src/common/build_info.cpp.in
+@@ -7,12 +7,10 @@
+ 
+ std::string marian::cmakeBuildOptions() {
+   return ""
+-@PROJECT_CMAKE_CACHE@
+   ;
+ }
+ 
+ std::string marian::cmakeBuildOptionsAdvanced() {
+   return ""
+-@PROJECT_CMAKE_CACHE_ADVANCED@
+   ;
+ }
 diff --git a/inference/marian-fork/src/3rd_party/sentencepiece/src/trainer_interface.cc b/inference/marian-fork/src/3rd_party/sentencepiece/src/trainer_interface.cc
 index 31659cb..6400c1c 100644
 --- a/inference/marian-fork/src/3rd_party/sentencepiece/src/trainer_interface.cc

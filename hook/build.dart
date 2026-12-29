@@ -57,7 +57,7 @@ void main(List<String> args) => build(args, (input, output) async {
       for (final file in Directory.fromUri(root.resolve(folder)).listSync(recursive: true))
         if (file is File) file.uri,
     root.resolve('tool/fetch_engine.sh'),
-    root.resolve('tool/engine_apple.patch'),
+    root.resolve('tool/engine.patch'),
   ]);
 });
 
