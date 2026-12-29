@@ -42,7 +42,7 @@ Plury Live is free software. Its source code is public.
 
 **Privacy policy address**: [TO BE ADDED: public address of docs/privacy.md]
 
-**Support address**: [TO BE ADDED]
+**Support address**: https://live.plury.app (the page must show contact.us@seeplabs.com)
 
 ## Google Play
 
@@ -52,4 +52,4 @@ Plury Live is free software. Its source code is public.
 
 **Privacy policy address**: the same as in the App Store
 
-**Contact email**: [TO BE ADDED]
+**Contact email**: contact.us@seeplabs.com

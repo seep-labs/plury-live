@@ -52,4 +52,4 @@ If the app starts to handle data differently, this policy will change with it. T
 
 ## Contact
 
-Questions about privacy: **[CONTACT ADDRESS TO BE ADDED]**
+Questions about privacy: [contact.us@seeplabs.com](mailto:contact.us@seeplabs.com)
