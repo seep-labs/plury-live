@@ -41,7 +41,9 @@ Plury Live is free software. Its source code is public.
 
 **Category**: Travel. Second category: Utilities
 
-**Privacy policy address**: [TO BE ADDED: public address of docs/privacy.md]
+**Countries**: all except France for now
+
+**Privacy policy address**: https://live.plury.app/privacy
 
 **Support address**: https://live.plury.app (the page must show contact.us@plury.app)
 
