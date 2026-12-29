@@ -6,15 +6,18 @@
 #   tool/build_ios_release.sh --sign   also an .ipa for TestFlight, for the publisher's own testers only. The team comes
 #                                      from PLURY_LIVE_TEAM or, without that, from DEVELOPMENT_TEAM in
 #                                      ios/Flutter/Signing.xcconfig
+#   tool/build_ios_release.sh --store  the same, but the .ipa can also be used for the App Store
 set -euo pipefail
 cd "$(dirname "$0")/.."
 root=$PWD
 
 sign=false
+internal=true
 case "${1:-}" in
   "") ;;
   --sign) sign=true ;;
-  *) echo "Usage: $0 [--sign]" >&2; exit 2 ;;
+  --store) sign=true; internal=false ;;
+  *) echo "Usage: $0 [--sign | --store]" >&2; exit 2 ;;
 esac
 
 if [ -n "$(git status --porcelain)" ]; then
@@ -87,7 +90,7 @@ if $sign; then
 	<key>destination</key><string>export</string>
 	<key>teamID</key><string>$team</string>
 	<key>signingStyle</key><string>automatic</string>
-	<key>testFlightInternalTestingOnly</key><true/>
+	<key>testFlightInternalTestingOnly</key><$internal/>
 	<key>manageAppVersionAndBuildNumber</key><false/>
 	<key>uploadSymbols</key><false/>
 </dict>
