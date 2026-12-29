@@ -1,7 +1,9 @@
 name: App
 
-# Started by hand only.
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -14,12 +16,16 @@ concurrency:
 env:
   FLUTTER_VERSION: 3.50.4
 
+# Runs are free in public repositories only, so a private copy skips them.
 jobs:
   test:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Install Flutter
         run: tool/install_flutter.sh
       - name: Install build tools
@@ -29,16 +35,23 @@ jobs:
       - run: flutter pub get
       - run: dart format --output none --set-exit-if-changed hook lib test
       - run: dart analyze --fatal-infos hook lib test
+      - uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/models
+          key: models-${{ hashFiles('assets/catalog.json') }}
       - name: Test, with real models
         run: flutter test
         env:
           PLURY_LIVE_MODELS: ${{ runner.temp }}/models
 
   android:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Install Flutter
         run: tool/install_flutter.sh
       - name: Install build tools
@@ -46,7 +59,10 @@ jobs:
       - name: Fetch the translation engine
         run: tool/fetch_engine.sh
       - run: flutter build apk --release --target-platform android-arm64
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: plury-live-android
+          # To try a change. It is signed with a throwaway key, so it can't replace an app from the releases page.
+          name: plury-live-android-test
           path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
