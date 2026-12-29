@@ -28,10 +28,12 @@ marian=inference/marian-fork/src/3rd_party
 git -C translations submodule update -q --init --depth 1 --force \
   inference/3rd_party/ssplit-cpp $marian/sentencepiece $marian/intgemm $marian/ruy $marian/simd_utils
 git -C pcre2 submodule update -q --init --depth 1 deps/sljit
-git -C translations/$marian/ruy submodule update -q --init --depth 1 third_party/cpuinfo
+git -C translations/$marian/ruy submodule update -q --init --depth 1 --force third_party/cpuinfo
 # The engine's build fetches the remaining ones by itself; they are for servers, graphics cards and browsers.
 for name in nccl fbgemm simple-websocket-server onnxjs; do
   git -C translations config "submodule.inference/marian/src/3rd_party/$name.update" none
 done
 git -C translations/$marian/ruy config submodule.googletest.update none
+# Lets Apple's compiler build the engine, and lets iPhones newer than the 12 use their fast multiplication.
+patch -s -p1 -d translations < ../tool/engine_apple.patch
 echo "Engine source is ready in third_party/"

@@ -34,6 +34,12 @@ set(SSPLIT_COMPILE_LIBRARY_ONLY ON CACHE BOOL "" FORCE)
 set(SSPLIT_USE_INTERNAL_PCRE2 OFF CACHE BOOL "" FORCE)
 set(COMPILE_LIBRARY_ONLY ON CACHE BOOL "" FORCE)
 set(USE_MKL OFF CACHE BOOL "" FORCE)
+if(APPLE)
+  # The same matrix code as on Android. Apple's Accelerate is only 5% faster here, and Marian looks for it in the Mac's
+  # own folders, also when it builds for iPhones.
+  set(USE_APPLE_ACCELERATE OFF CACHE BOOL "" FORCE)
+  set(USE_RUY_SGEMM ON CACHE BOOL "" FORCE)
+endif()
 set(USE_NCCL OFF CACHE BOOL "" FORCE)
 set(USE_DOXYGEN OFF CACHE BOOL "" FORCE)
 set(SPM_ENABLE_TCMALLOC OFF CACHE BOOL "" FORCE)
