@@ -48,7 +48,7 @@ We do not ask for your name or address, and we do not receive your phone's model
 
 The message goes over an encrypted connection to our server at live.plury.app, which passes it on as an email to Seep Labs. Cloudflare, Inc. runs that server for us. It sees your IP address, which is also used to limit how many messages can be sent in a short time. The IP address is not part of the email. Our server does not store your message, but Cloudflare's delivery records can show the subject, which names the kind of feedback and the languages.
 
-We use feedback only to improve Plury Live, and we keep it only as long as we need it for that.
+We use feedback only to improve Plury Live, and we delete it at the latest 12 months after we receive it.
 
 ## App stores
 

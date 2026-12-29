@@ -10,7 +10,7 @@ These follow from what the code does. Check them again when the app sends or sav
 | --- | --- | --- | --- |
 | User Content: Customer Support | No | No | App Functionality |
 
-This covers the message, its kind, the languages, and the versions of the app and the system. It is sent only when someone fills in the form and presses Send. It comes without a name, an email address or an identifier. `ios/Runner/PrivacyInfo.xcprivacy` says the same.
+This covers the message, its kind, the languages, and the versions of the app and the system. It is sent only when someone fills in the form and presses Send. It comes without a name, an email address or an identifier. Seep Labs deletes it at the latest 12 months after receiving it. `ios/Runner/PrivacyInfo.xcprivacy` says the same.
 
 Not collected:
 
@@ -36,6 +36,6 @@ Apple asks for a French encryption declaration when an app uses standard encrypt
 - Shared: No. Cloudflare passes the message on for Seep Labs as a service provider, which Google does not count as sharing.
 - Google does not count data that is processed only on the phone as collected.
 - Is all collected data encrypted in transit? Yes, over HTTPS.
-- Can users ask for deletion? Yes, by email. They quote their message, because nothing shows who sent it.
+- Can users ask for deletion? Yes, by email. They quote their message, because nothing shows who sent it. Without a request, messages are deleted at the latest after 12 months.
 
 **Microphone permission**: needed for the app's main function, live translation of speech. Used only while the app is visible.
