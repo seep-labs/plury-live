@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Only to download models. Sound and text never leave the phone. -->
+    <!-- To download models, and to send the feedback that the user writes. Sound never leaves the phone. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <!-- No backup: the models are large and can be downloaded again. -->

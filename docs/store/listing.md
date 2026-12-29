@@ -17,7 +17,7 @@ SEE IT WHILE YOU SPEAK
 The translation appears as you talk and gets better with every word. Show it to the person in front of you, and make the text larger with one tap.
 
 YOUR WORDS STAY WITH YOU
-Your voice is turned into text and translated on your phone. Nothing you say is saved by the app or sent to anyone. No account, no ads, no analytics.
+Your voice is turned into text and translated on your phone. Nothing you say is saved by the app, and it leaves your phone only if you put it into a feedback message yourself. No account, no ads, no analytics.
 
 MORE THAN 50 LANGUAGES
 Speak or read Arabic, Chinese, Dutch, English, French, German, Greek, Hindi, Italian, Japanese, Korean, Persian, Polish, Portuguese, Russian, Spanish, Swedish, Turkish, Ukrainian, Vietnamese and many more. A few languages can be read but not spoken.
@@ -26,6 +26,7 @@ GOOD TO KNOW
 • Each language needs a download before its first use. The app shows the size first.
 • You can delete languages at any time.
 • The app shows translations as text. It does not read them aloud.
+• Found a mistake or missing something? Send feedback from the app.
 • Automatic translations can be wrong. Please do not rely on them for medical, legal or safety matters.
 
 Plury Live is free software. Its source code is public.

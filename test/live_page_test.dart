@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:plury_live/catalog.dart';
+import 'package:plury_live/feedback.dart';
 import 'package:plury_live/live_controller.dart';
 import 'package:plury_live/model_store.dart';
 import 'package:plury_live/transcript.dart';
@@ -29,6 +30,9 @@ class _Live extends LiveController {
   @override
   Future<void> start() async => state = LiveState.listening;
 
+  @override
+  Future<void> stop() async => state = LiveState.idle;
+
   void say(String text, String translation) {
     transcript.sentences.add(Sentence(text)..translation = translation);
     notifyListeners();
@@ -51,7 +55,11 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: pluryTheme(Brightness.light),
-        home: LivePage(controller: live, preferences: await SharedPreferences.getInstance()),
+        home: LivePage(
+          controller: live,
+          feedback: FeedbackOutbox(File('none'), appVersion: '1.2.3 (4)'),
+          preferences: await SharedPreferences.getInstance(),
+        ),
       ),
     );
     return live;
@@ -111,6 +119,19 @@ void main() {
     await tester.tap(find.byTooltip('Text size'));
     await tester.pump();
     expect(size(), greaterThan(before));
+  });
+
+  testWidgets('a problem can be reported, with the last sentence only on request', (tester) async {
+    final live = await open(tester);
+    live.say('سلام.', 'Bye.');
+    await tester.pump();
+    await tester.tap(find.byTooltip('Report a problem'));
+    await tester.pumpAndSettle();
+    expect(live.state, LiveState.idle, reason: 'the microphone is off behind the form');
+    expect(find.textContaining('Bye.'), findsNothing);
+    await tester.tap(find.text('Add my last sentence'));
+    await tester.pump();
+    expect(find.textContaining('Persian: سلام.\nEnglish: Bye.'), findsOneWidget);
   });
 
   testWidgets('fits a small phone with large text, upright and on its side', (tester) async {

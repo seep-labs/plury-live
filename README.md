@@ -12,7 +12,8 @@ Live translation on your phone, offline. Speak, and read what you said in anothe
 2. The app shows the size of the models it needs, then downloads and checks them.
 3. From then on it works without a connection. You can add or delete languages at any time.
 
-Speech and translations are processed on the phone. The app needs the internet only to download models.
+Speech and translations are processed on the phone. The app needs the internet only to download models and to send
+feedback, if you write some.
 
 ## Built on
 

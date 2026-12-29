@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:plury_live/catalog.dart';
+import 'package:plury_live/feedback.dart';
 import 'package:plury_live/main.dart';
 import 'package:plury_live/model_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,7 +26,12 @@ void main() {
       }
     }
     await tester.pumpWidget(
-      PluryLiveApp(catalog: catalog, store: store, preferences: await SharedPreferences.getInstance()),
+      PluryLiveApp(
+        catalog: catalog,
+        store: store,
+        feedback: FeedbackOutbox(File('${folder.path}/feedback.json'), appVersion: '1.2.3 (4)'),
+        preferences: await SharedPreferences.getInstance(),
+      ),
     );
   }
 

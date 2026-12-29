@@ -5,21 +5,30 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../catalog.dart';
+import '../feedback.dart';
 import '../live_controller.dart';
 import '../model_store.dart';
 import 'about_page.dart';
 import 'brand.dart';
 import 'downloads_page.dart';
+import 'feedback_page.dart';
 import 'format.dart';
 import 'language_picker.dart';
 import 'live_page.dart';
 
 /// The first screen: choose two languages, download their models, start.
 class LanguagesPage extends StatefulWidget {
-  const LanguagesPage({super.key, required this.catalog, required this.store, required this.preferences});
+  const LanguagesPage({
+    super.key,
+    required this.catalog,
+    required this.store,
+    required this.feedback,
+    required this.preferences,
+  });
 
   final Catalog catalog;
   final ModelStore store;
+  final FeedbackOutbox feedback;
   final SharedPreferences preferences;
 
   @override
@@ -114,6 +123,7 @@ class _LanguagesPageState extends State<LanguagesPage> {
     _open(
       LivePage(
         controller: LiveController(catalog: widget.catalog, store: widget.store, pair: pair),
+        feedback: widget.feedback,
         preferences: widget.preferences,
       ),
     );
@@ -171,6 +181,14 @@ class _LanguagesPageState extends State<LanguagesPage> {
                         ),
                       const SizedBox(height: 32),
                       const Spacer(),
+                      Center(
+                        child: TextButton.icon(
+                          onPressed: () => _open(FeedbackPage(outbox: widget.feedback, pair: _pair)),
+                          icon: const Icon(Icons.feedback_outlined),
+                          label: const Text('Send feedback'),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
                       const Center(child: SeepLabsLogo()),
                     ],
                   ),

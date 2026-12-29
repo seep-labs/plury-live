@@ -6,15 +6,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../catalog.dart';
+import '../feedback.dart';
 import '../live_controller.dart';
+import 'feedback_page.dart';
 import 'text_box.dart';
 
 /// Shows the translation in a large box, and what was said in a smaller one, while the user speaks.
 class LivePage extends StatefulWidget {
-  const LivePage({super.key, required this.controller, required this.preferences});
+  const LivePage({super.key, required this.controller, required this.feedback, required this.preferences});
 
   /// Belongs to this page, which disposes of it.
   final LiveController controller;
+  final FeedbackOutbox feedback;
   final SharedPreferences preferences;
 
   @override
@@ -52,6 +55,31 @@ class _LivePageState extends State<LivePage> with WidgetsBindingObserver {
     if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Copied')));
   }
 
+  Future<void> _report() async {
+    // Never listen behind another page.
+    await _live.stop();
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => FeedbackPage(
+          outbox: widget.feedback,
+          pair: _live.pair,
+          kind: FeedbackKind.translation,
+          lastSentence: _lastSentence,
+        ),
+      ),
+    );
+  }
+
+  String? _lastSentence() {
+    final sentence = _live.transcript.sentences.lastOrNull;
+    if (sentence == null) return null;
+    return [
+      '${_live.pair.spoken.name}: ${sentence.text}',
+      if (sentence.translation case final translation?) '${_live.pair.read.name}: $translation',
+    ].join('\n');
+  }
+
   void _changeTextSize() {
     setState(() => _textSize = (_textSize + 1) % _textSizes.length);
     unawaited(widget.preferences.setInt('textSize', _textSize));
@@ -72,6 +100,11 @@ class _LivePageState extends State<LivePage> with WidgetsBindingObserver {
         appBar: AppBar(
           title: _Direction(pair: _live.pair),
           actions: [
+            IconButton(
+              tooltip: 'Report a problem',
+              icon: const Icon(Icons.feedback_outlined),
+              onPressed: _live.state == LiveState.idle || _live.state == LiveState.listening ? _report : null,
+            ),
             IconButton(
               tooltip: 'Clear',
               icon: const Icon(Icons.delete_outline),
