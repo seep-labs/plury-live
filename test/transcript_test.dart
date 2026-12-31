@@ -99,4 +99,98 @@ void main() {
   test('writes Persian and Arabic digits as 0-9', () {
     expect(withWesternDigits('ساعت ۸:۳۰ و ٤٥'), 'ساعت 8:30 و 45');
   });
+
+  test('splits a long sentence at the next comma or similar mark once past the limit', () {
+    final t = Transcript();
+    // Under the limit: commas do not split.
+    expect(
+      t.add([
+        words('commit', ['Short,', 'still', 'going,']),
+      ]),
+      isEmpty,
+    );
+    // Push past Transcript.longSentence (120 characters) and end with a comma.
+    final padding = List.filled(20, 'words');
+    final finished = t.add([
+      words('commit', [...padding, 'clause,', 'after']),
+    ]);
+    expect(finished.single.text, endsWith('clause,'));
+    expect(finished.single.text.length, greaterThanOrEqualTo(Transcript.longSentence));
+    expect(t.draft, 'after');
+  });
+
+  test('splits long sentences at Persian, Arabic, Chinese, Japanese and semicolon marks', () {
+    for (final mark in ['،', '，', '、', ';', '؛']) {
+      final t = Transcript();
+      final filler = List.filled(25, 'word');
+      final finished = t.add([
+        {
+          'type': 'commit',
+          'words': [
+            for (final w in filler) {'text': w},
+            {'text': 'end$mark'},
+            {'text': 'next'},
+          ],
+        },
+      ]);
+      expect(finished, hasLength(1), reason: 'should split at $mark');
+      expect(finished.single.text, endsWith('end$mark'));
+      expect(t.draft, 'next');
+    }
+  });
+
+  test('does not split numbers such as 1,000 in a long sentence', () {
+    final t = Transcript();
+    final filler = List.filled(25, 'word');
+    // Single token 1,000.
+    expect(
+      t.add([
+        words('commit', [...filler, '1,000', 'more']),
+      ]),
+      isEmpty,
+    );
+    expect(t.draft, contains('1,000 more'));
+
+    // Multi-token 2 + , (join) + 500 (join).
+    expect(
+      t.add([
+        {
+          'type': 'commit',
+          'words': [
+            {'text': '2'},
+            {'text': ',', 'join': true},
+            {'text': '500', 'join': true},
+            {'text': 'still'},
+          ],
+        },
+      ]),
+      isEmpty,
+    );
+    expect(t.draft, contains('2,500 still'));
+
+    // A clause-ending comma after a number splits after the number, leaving 1,000 intact.
+    final finished = t.add([
+      words('commit', ['3,000,', 'next']),
+    ]);
+    expect(finished.single.text, endsWith('3,000,'));
+    expect(t.draft, 'next');
+  });
+
+  test('finishCommitted finishes committed words only when open words are empty', () {
+    final t = Transcript();
+    t.add([
+      words('commit', ['Hello']),
+      words('partial', ['world']),
+    ]);
+    expect(t.finishCommitted(), isNull);
+    expect(t.sentences, isEmpty);
+    expect(t.draft, 'Hello world');
+
+    t.add([
+      words('commit', ['world']),
+    ]);
+    final finished = t.finishCommitted();
+    expect(finished?.text, 'Hello world');
+    expect(t.draft, isEmpty);
+  });
 }

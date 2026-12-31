@@ -8,13 +8,13 @@ Drafts for the App Store and Google Play. The number after a field is the store'
 
 **Description** (4,000):
 
-Speak in your language and read it in another one while you are still talking. Plury Live works without the internet, so it is there on the plane, in the mountains and wherever your connection is not.
+Speak in your language and read each sentence in another one as soon as you finish it. Plury Live works without the internet, so it is there on the plane, in the mountains and wherever your connection is not.
 
 MADE FOR THE ROAD
 Download your languages once, at home or at the hotel. From then on you can translate without a connection and without roaming costs.
 
-SEE IT WHILE YOU SPEAK
-The translation appears as you talk and gets better with every word. Show it to the person in front of you, and make the text larger with one tap.
+EASY TO READ
+Each sentence is translated as soon as you finish it, so the words stay put once they are on screen. Show it to the person in front of you, and make the text larger with one tap.
 
 YOUR WORDS STAY WITH YOU
 Your voice is turned into text and translated on your phone. Nothing you say is saved by the app, and it leaves your phone only if you put it into a feedback message yourself. No account, no ads, no analytics.
@@ -35,7 +35,7 @@ Plury Live is free software. Its source code is public.
 
 **Subtitle** (30): Offline speech translator
 
-**Promotional text** (170): Speak, and read it in another language while you are still talking. No internet needed once your languages are downloaded.
+**Promotional text** (170): Speak, and read each sentence in another language as soon as you finish it. No internet needed once your languages are downloaded.
 
 **Keywords** (100): voice,travel,interpreter,language,conversation,text,subtitles,trip,abroad,private,transcribe,speak
 
@@ -49,7 +49,7 @@ Plury Live is free software. Its source code is public.
 
 ## Google Play
 
-**Short description** (80): Speak and read it in another language as you talk. Works without the internet.
+**Short description** (80): Speak and read each sentence in another language. Works without the internet.
 
 **Category**: Travel & Local
 

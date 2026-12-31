@@ -1,6 +1,6 @@
 # Plury Live
 
-Live translation on your phone, offline. Speak, and read what you said in another language while you are still talking.
+Live translation on your phone, offline. Speak, and read each sentence in another language as soon as you finish it.
 
 > **Status: early version.** The Android app is on the [releases page](https://github.com/seep-labs/plury-live/releases)
 > and not in any store yet. It needs Android 9 or newer on a 64-bit phone. The iPhone app comes next. See the

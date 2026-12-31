@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../catalog.dart';
 import '../feedback.dart';
 import '../live_controller.dart';
+import '../transcript.dart';
 import 'feedback_page.dart';
 import 'text_box.dart';
 
@@ -24,17 +26,35 @@ class LivePage extends StatefulWidget {
   State<LivePage> createState() => _LivePageState();
 }
 
-class _LivePageState extends State<LivePage> with WidgetsBindingObserver {
+class _LivePageState extends State<LivePage> with WidgetsBindingObserver, SingleTickerProviderStateMixin {
   static const _textSizes = [22.0, 28.0, 36.0, 46.0];
+  static const _msPerPiece = 50;
+  static const _maxRevealMs = 1200;
 
   LiveController get _live => widget.controller;
   late int _textSize = (widget.preferences.getInt('textSize') ?? 1).clamp(0, _textSizes.length - 1);
+
+  late final AnimationController _reveal = AnimationController(vsync: this)..addStatusListener(_onRevealStatus);
+  final Set<Sentence> _shown = {};
+  Sentence? _revealing;
+  List<String> _pieces = const [];
+  bool _disableAnimations = false;
+  bool _dependenciesReady = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _live.addListener(_syncReveal);
     unawaited(_live.start());
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _dependenciesReady = true;
+    _disableAnimations = MediaQuery.disableAnimationsOf(context);
+    _syncReveal();
   }
 
   @override
@@ -45,9 +65,83 @@ class _LivePageState extends State<LivePage> with WidgetsBindingObserver {
 
   @override
   void dispose() {
+    _live.removeListener(_syncReveal);
+    _reveal.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _live.dispose();
     super.dispose();
+  }
+
+  void _syncReveal() {
+    if (!_dependenciesReady) return;
+    final translated = [
+      for (final s in _live.transcript.sentences)
+        if (s.translation != null) s,
+    ];
+    if (translated.isEmpty) {
+      _shown.clear();
+      _revealing = null;
+      _pieces = const [];
+      _reveal.stop();
+      return;
+    }
+    _shown.retainAll(translated);
+    final pending = [
+      for (final s in translated)
+        if (!_shown.contains(s)) s,
+    ];
+    if (pending.isEmpty) {
+      _revealing = null;
+      _pieces = const [];
+      _reveal.stop();
+      return;
+    }
+    if (_disableAnimations) {
+      _shown.addAll(pending);
+      _revealing = null;
+      _pieces = const [];
+      _reveal.stop();
+      return;
+    }
+    // If more sentences are waiting, finish earlier ones at once so the display never falls behind.
+    if (pending.length > 1) {
+      _shown.addAll(pending.sublist(0, pending.length - 1));
+    }
+    final current = pending.last;
+    if (identical(current, _revealing)) return;
+    _revealing = current;
+    _pieces = revealPieces(current.translation!);
+    if (_pieces.length <= 1) {
+      _shown.add(current);
+      _revealing = null;
+      _pieces = const [];
+      _reveal.stop();
+      return;
+    }
+    final ms = min((_pieces.length - 1) * _msPerPiece, _maxRevealMs);
+    _reveal
+      ..stop()
+      ..duration = Duration(milliseconds: ms)
+      ..forward(from: 0);
+  }
+
+  void _onRevealStatus(AnimationStatus status) {
+    if (status != AnimationStatus.completed) return;
+    if (_revealing case final sentence?) {
+      _shown.add(sentence);
+      _revealing = null;
+      _pieces = const [];
+    }
+    if (mounted) setState(() {});
+  }
+
+  int _visibleLength() {
+    final count = (_reveal.value * (_pieces.length - 1) + 1e-9).floor().clamp(0, _pieces.length - 1) + 1;
+    var length = 0;
+    for (var i = 0; i < count; i++) {
+      length += _pieces[i].length;
+    }
+    return length;
   }
 
   Future<void> _copy(String text) async {
@@ -143,30 +237,43 @@ class _LivePageState extends State<LivePage> with WidgetsBindingObserver {
     final colors = Theme.of(context).colorScheme;
     final transcript = _live.transcript;
     final language = _live.pair.read;
-    return TextBox(
-      label: language.name,
-      language: language,
-      background: colors.inverseSurface,
-      foreground: colors.onInverseSurface,
-      fontSize: _textSizes[_textSize],
-      fontWeight: FontWeight.w500,
-      lines: [
-        for (final s in transcript.sentences) s.translation ?? (s.provisional.isEmpty ? '…' : s.provisional),
-        if (_live.draftTranslation.isNotEmpty) _live.draftTranslation,
-      ],
-      hint: switch (_live.state) {
-        LiveState.starting => 'Getting ready…',
-        LiveState.listening => 'Speak ${_live.pair.spoken.name} now.\nThe translation appears here.',
-        _ => 'Tap the microphone and speak ${_live.pair.spoken.name}.',
+    final translated = [
+      for (final s in transcript.sentences)
+        if (s.translation != null) s,
+    ];
+    final waiting =
+        _live.error == null &&
+        (transcript.draft.trim().isNotEmpty || transcript.sentences.any((s) => s.translation == null));
+    return ListenableBuilder(
+      listenable: _reveal,
+      builder: (context, _) {
+        final revealIndex = _revealing == null ? -1 : translated.indexOf(_revealing!);
+        return TextBox(
+          label: language.name,
+          language: language,
+          background: colors.inverseSurface,
+          foreground: colors.onInverseSurface,
+          fontSize: _textSizes[_textSize],
+          fontWeight: FontWeight.w500,
+          lines: [for (final s in translated) s.translation!],
+          waiting: waiting,
+          revealIndex: revealIndex,
+          revealedCharacters: revealIndex < 0 ? null : _visibleLength(),
+          hint: switch (_live.state) {
+            LiveState.starting => 'Getting ready…',
+            LiveState.listening => 'Speak ${_live.pair.spoken.name} now.\nThe translation appears here.',
+            _ => 'Tap the microphone and speak ${_live.pair.spoken.name}.',
+          },
+          actions: [
+            IconButton(tooltip: 'Text size', icon: const Icon(Icons.format_size), onPressed: _changeTextSize),
+            IconButton(
+              tooltip: 'Copy translation',
+              icon: const Icon(Icons.copy_outlined),
+              onPressed: _live.translatedText.isEmpty ? null : () => _copy(_live.translatedText),
+            ),
+          ],
+        );
       },
-      actions: [
-        IconButton(tooltip: 'Text size', icon: const Icon(Icons.format_size), onPressed: _changeTextSize),
-        IconButton(
-          tooltip: 'Copy translation',
-          icon: const Icon(Icons.copy_outlined),
-          onPressed: _live.translatedText.isEmpty ? null : () => _copy(_live.translatedText),
-        ),
-      ],
     );
   }
 

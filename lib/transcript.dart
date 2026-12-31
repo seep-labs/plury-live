@@ -7,9 +7,6 @@ class Sentence {
 
   /// Null until it is translated.
   String? translation;
-
-  /// The translation of its last draft, to show until then.
-  String provisional = '';
 }
 
 /// Turns the speech engine's events into finished sentences and the one still being spoken.
@@ -28,6 +25,9 @@ class Transcript {
 
   bool get isEmpty => sentences.isEmpty && draft.trim().isEmpty;
 
+  /// Long sentences are finished at the next comma or similar mark once the committed words pass this length.
+  static const longSentence = 120;
+
   /// Some languages write sentences without a mark at the end. Translate those in pieces, so none grows forever.
   static const _longestSentence = 400;
 
@@ -38,9 +38,16 @@ class Transcript {
       switch (event['type']) {
         case 'commit':
           _open = '';
-          for (final word in _words(event['words'])) {
+          final words = _words(event['words']).toList();
+          for (var i = 0; i < words.length; i++) {
+            final word = words[i];
+            final next = i + 1 < words.length ? words[i + 1] : null;
             _current += _spaced(_current, word);
-            if (_endsSentence(word.text) || _current.length >= _longestSentence) _finish();
+            if (_endsSentence(word.text) ||
+                (_current.length >= longSentence && _endsClause(word.text, _current, next)) ||
+                _current.length >= _longestSentence) {
+              _finish();
+            }
           }
         case 'partial':
           var open = '';
@@ -58,6 +65,14 @@ class Transcript {
     }
     if (last || (_ended && _open.trim().isEmpty)) _finish();
     return sentences.sublist(before);
+  }
+
+  /// Finishes the committed words after a pause, without touching words that may still change.
+  Sentence? finishCommitted() {
+    if (_open.trim().isNotEmpty) return null;
+    final before = sentences.length;
+    _finish();
+    return sentences.length > before ? sentences.last : null;
   }
 
   void clear() {
@@ -84,6 +99,20 @@ class Transcript {
   static bool _endsSentence(String word) {
     final text = word.replaceFirst(RegExp(r'''["'”’»)\]]+$'''), '');
     return RegExp(r'[.!?。！？؟।۔။።]$').hasMatch(text) && !text.endsWith('..');
+  }
+
+  static bool _endsClause(String word, String current, ({String text, bool join})? next) {
+    final text = word.replaceFirst(RegExp(r'''["'”’»)\]]+$'''), '');
+    if (!RegExp(r'[,،，、;؛；:：]$').hasMatch(text)) return false;
+    // Do not split numbers like 1,000 when a tokenizer sends the comma separately.
+    if (next != null && next.join && RegExp(r'^[0-9۰-۹٠-٩]').hasMatch(next.text)) {
+      final withoutQuotes = current.replaceFirst(RegExp(r'''["'”’»)\]]+$'''), '');
+      if (withoutQuotes.length >= 2 &&
+          RegExp(r'[0-9۰-۹٠-٩]$').hasMatch(withoutQuotes.substring(0, withoutQuotes.length - 1))) {
+        return false;
+      }
+    }
+    return true;
   }
 }
 
