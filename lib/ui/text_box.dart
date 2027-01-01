@@ -1,91 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../catalog.dart';
-
-final _wordRun = RegExp(r'\s*\S+\s*');
-final _spacelessScript = RegExp(
-  r'[\u0E00-\u0E7F\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\u{20000}-\u{2FA1F}]',
-  unicode: true,
-);
-final _thai = RegExp(r'[\u0E00-\u0E7F]');
-final _opening = RegExp(r'''^[\s"'“‘«(\[{「『【（《〈]+$''');
-final _attachToPrevious = RegExp(r'''^[\s\u0E33.,!?;:،؛。，、！？；："'”’»)\]}」』】）》〉]+$''');
-
-/// Splits a translated sentence into words, or small character groups for scripts written without spaces.
-/// Never splits a grapheme cluster or an Arabic/Persian word. Concatenating the pieces gives [text].
-List<String> revealPieces(String text) {
-  if (text.isEmpty) return const [];
-  final pieces = <String>[];
-  for (final match in _wordRun.allMatches(text)) {
-    final token = match[0]!;
-    if (!_spacelessScript.hasMatch(token)) {
-      pieces.add(token);
-      continue;
-    }
-    _splitSpaceless(token, pieces);
-  }
-  return pieces.isEmpty ? [text] : pieces;
-}
-
-void _splitSpaceless(String token, List<String> out) {
-  final groupSize = _thai.hasMatch(token) ? 3 : 2;
-  final buffer = StringBuffer();
-  var count = 0;
-  var inSpaceless = false;
-  var hasContent = false;
-
-  void flush() {
-    if (buffer.isEmpty) return;
-    out.add(buffer.toString());
-    buffer.clear();
-    count = 0;
-    hasContent = false;
-  }
-
-  for (final grapheme in token.characters) {
-    final spaceless = _spacelessScript.hasMatch(grapheme);
-    if (grapheme == '\u0E33' || (!spaceless && _attachToPrevious.hasMatch(grapheme) && !_opening.hasMatch(grapheme))) {
-      if (buffer.isNotEmpty) {
-        buffer.write(grapheme);
-      } else if (out.isNotEmpty) {
-        out[out.length - 1] += grapheme;
-      } else {
-        buffer.write(grapheme);
-      }
-      continue;
-    }
-    if (!spaceless && _opening.hasMatch(grapheme)) {
-      if (grapheme.trim().isEmpty) {
-        if (buffer.isNotEmpty) {
-          buffer.write(grapheme);
-        } else if (out.isNotEmpty) {
-          out[out.length - 1] += grapheme;
-        } else {
-          buffer.write(grapheme);
-        }
-      } else {
-        if (hasContent && inSpaceless) flush();
-        buffer.write(grapheme);
-      }
-      continue;
-    }
-    if (spaceless) {
-      if (hasContent && !inSpaceless) flush();
-      inSpaceless = true;
-      hasContent = true;
-      buffer.write(grapheme);
-      count++;
-      if (count >= groupSize) flush();
-    } else {
-      if (hasContent && inSpaceless) flush();
-      inSpaceless = false;
-      hasContent = true;
-      buffer.write(grapheme);
-    }
-  }
-  flush();
-}
 
 /// A box with everything said so far in one language. It follows the newest line until the reader scrolls back.
 class TextBox extends StatefulWidget {
@@ -100,9 +18,10 @@ class TextBox extends StatefulWidget {
     required this.fontSize,
     this.fontWeight,
     this.border,
+    this.preview = '',
     this.waiting = false,
-    this.revealIndex = -1,
-    this.revealedCharacters,
+    this.fadeIndex = -1,
+    this.fadeOpacity = 1,
     this.actions = const [],
   });
 
@@ -110,7 +29,7 @@ class TextBox extends StatefulWidget {
   final Language language;
   final List<String> lines;
 
-  /// Shown while there are no lines and nothing is waiting.
+  /// Shown while there are no lines, no preview, and nothing is waiting.
   final String hint;
   final Color background;
   final Color foreground;
@@ -118,14 +37,17 @@ class TextBox extends StatefulWidget {
   final double fontSize;
   final FontWeight? fontWeight;
 
-  /// Shows one quiet "…" line below the lines while a sentence is spoken or being translated.
+  /// Muted live preview of the sentence still being spoken.
+  final String preview;
+
+  /// Shows one quiet pulsing "…" line when [preview] is empty and a sentence is spoken or being translated.
   final bool waiting;
 
-  /// Index in [lines] of the sentence currently being revealed, or -1 if all are shown in full.
-  final int revealIndex;
+  /// Index in [lines] of a newly settled line fading in, or -1 if all are solid.
+  final int fadeIndex;
 
-  /// How many UTF-16 code units of `lines[revealIndex]` are visible; the rest are laid out transparently.
-  final int? revealedCharacters;
+  /// Opacity (0 to 1) of `lines[fadeIndex]`.
+  final double fadeOpacity;
   final List<Widget> actions;
 
   @override
@@ -136,7 +58,7 @@ class _TextBoxState extends State<TextBox> {
   final _scroll = ScrollController();
 
   /// What the reader scrolled back in. It stands still while new lines arrive.
-  ({List<String> lines, bool waiting})? _reading;
+  ({List<String> lines, String preview, bool waiting})? _reading;
 
   @override
   void initState() {
@@ -153,14 +75,14 @@ class _TextBoxState extends State<TextBox> {
   @override
   void didUpdateWidget(TextBox old) {
     super.didUpdateWidget(old);
-    if (widget.lines.isEmpty && !widget.waiting) _reading = null;
+    if (widget.lines.isEmpty && widget.preview.isEmpty && !widget.waiting) _reading = null;
   }
 
   void _onScroll() {
     // The list is reversed: zero is the newest line.
     final back = _scroll.offset > 24;
     if (back == (_reading != null)) return;
-    setState(() => _reading = back ? (lines: widget.lines, waiting: widget.waiting) : null);
+    setState(() => _reading = back ? (lines: widget.lines, preview: widget.preview, waiting: widget.waiting) : null);
   }
 
   void _showNewest() {
@@ -173,7 +95,9 @@ class _TextBoxState extends State<TextBox> {
     final theme = Theme.of(context);
     final quiet = widget.foreground.withValues(alpha: 0.72);
     final lines = _reading?.lines ?? widget.lines;
+    final preview = _reading?.preview ?? widget.preview;
     final waiting = _reading?.waiting ?? widget.waiting;
+    final hasTail = preview.isNotEmpty || waiting;
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
@@ -209,7 +133,7 @@ class _TextBoxState extends State<TextBox> {
             ),
           ),
           Expanded(
-            child: lines.isEmpty && !waiting
+            child: lines.isEmpty && !hasTail
                 ? SingleChildScrollView(
                     padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
                     child: Text(
@@ -219,7 +143,7 @@ class _TextBoxState extends State<TextBox> {
                   )
                 : Stack(
                     children: [
-                      Align(alignment: Alignment.topCenter, child: _list(lines, waiting)),
+                      Align(alignment: Alignment.topCenter, child: _list(lines, preview, waiting)),
                       if (_reading != null)
                         PositionedDirectional(
                           end: 12,
@@ -239,8 +163,9 @@ class _TextBoxState extends State<TextBox> {
     );
   }
 
-  Widget _list(List<String> lines, bool waiting) {
-    final count = lines.length + (waiting ? 1 : 0);
+  Widget _list(List<String> lines, String preview, bool waiting) {
+    final hasTail = preview.isNotEmpty || waiting;
+    final count = lines.length + (hasTail ? 1 : 0);
     return Directionality(
       textDirection: widget.language.isRightToLeft ? TextDirection.rtl : TextDirection.ltr,
       // Shrinks, so the first lines start at the top; reversed, so the newest stays in view after that.
@@ -251,42 +176,96 @@ class _TextBoxState extends State<TextBox> {
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
         itemCount: count,
         itemBuilder: (context, i) {
-          final isWaiting = waiting && i == 0;
-          final lineIndex = waiting ? lines.length - i : lines.length - 1 - i;
-          final isNewest = !isWaiting && lineIndex == lines.length - 1;
+          final isTail = hasTail && i == 0;
+          final lineIndex = hasTail ? lines.length - i : lines.length - 1 - i;
+          final isNewest = !isTail && lineIndex == lines.length - 1;
+          final alpha = isTail
+              ? 0.62
+              : (isNewest ? 1.0 : 0.72) * (lineIndex == widget.fadeIndex ? widget.fadeOpacity : 1.0);
           final style = TextStyle(
-            // The newest line stands out; older lines and the waiting mark stay quiet.
-            color: widget.foreground.withValues(alpha: isNewest ? 1 : 0.72),
-            fontSize: widget.fontSize,
-            fontWeight: widget.fontWeight,
+            color: widget.foreground.withValues(alpha: alpha),
+            fontSize: isTail && preview.isNotEmpty ? widget.fontSize * 0.86 : widget.fontSize,
+            fontWeight: isTail && preview.isNotEmpty ? FontWeight.w400 : widget.fontWeight,
+            fontStyle: isTail && preview.isNotEmpty ? FontStyle.italic : null,
             height: 1.35,
           );
           return Padding(
             padding: EdgeInsets.only(top: i == count - 1 ? 0 : widget.fontSize * 0.45),
             child: Align(
               alignment: AlignmentDirectional.centerStart,
-              child: isWaiting ? Text('…', style: style) : _line(lines[lineIndex], lineIndex, style),
+              child: isTail
+                  ? (preview.isNotEmpty ? Text(preview, style: style) : _WaitingDots(style: style))
+                  : Text(lines[lineIndex], style: style),
             ),
           );
         },
       ),
     );
   }
+}
 
-  Widget _line(String text, int index, TextStyle style) {
-    final visible = index == widget.revealIndex ? widget.revealedCharacters : null;
-    if (visible == null || visible >= text.length) return Text(text, style: style);
-    return Text.rich(
-      TextSpan(
-        children: [
-          TextSpan(text: text.substring(0, visible)),
+/// Three quiet dots that breathe in a slow wave while waiting for the next sentence.
+class _WaitingDots extends StatefulWidget {
+  const _WaitingDots({required this.style});
+
+  final TextStyle style;
+
+  @override
+  State<_WaitingDots> createState() => _WaitingDotsState();
+}
+
+class _WaitingDotsState extends State<_WaitingDots> with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  );
+  bool _disableAnimations = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _disableAnimations = MediaQuery.disableAnimationsOf(context);
+    if (_disableAnimations) {
+      _pulse.stop();
+    } else if (!_pulse.isAnimating) {
+      _pulse.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_disableAnimations) return Text('…', style: widget.style);
+    final baseColor = widget.style.color!;
+    return AnimatedBuilder(
+      animation: _pulse,
+      builder: (context, _) {
+        final t = _pulse.value;
+        return Text.rich(
           TextSpan(
-            text: text.substring(visible),
-            style: const TextStyle(color: Colors.transparent),
+            children: [
+              for (var i = 0; i < 3; i++)
+                TextSpan(
+                  text: '.',
+                  style: TextStyle(color: baseColor.withValues(alpha: _dotAlpha(t, i))),
+                ),
+            ],
           ),
-        ],
-      ),
-      style: style,
+          style: widget.style,
+          semanticsLabel: '…',
+        );
+      },
     );
+  }
+
+  static double _dotAlpha(double t, int index) {
+    final phase = (t - index * 0.16) % 1.0;
+    final wave = phase < 0.5 ? 0.5 - 0.5 * cos(phase * 2 * pi) : 0.0;
+    return 0.25 + 0.53 * wave;
   }
 }

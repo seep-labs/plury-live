@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import 'dart:async';
-import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,16 +27,15 @@ class LivePage extends StatefulWidget {
 
 class _LivePageState extends State<LivePage> with WidgetsBindingObserver, SingleTickerProviderStateMixin {
   static const _textSizes = [22.0, 28.0, 36.0, 46.0];
-  static const _msPerPiece = 50;
-  static const _maxRevealMs = 1200;
+  static const _fadeDuration = Duration(milliseconds: 160);
 
   LiveController get _live => widget.controller;
   late int _textSize = (widget.preferences.getInt('textSize') ?? 1).clamp(0, _textSizes.length - 1);
 
-  late final AnimationController _reveal = AnimationController(vsync: this)..addStatusListener(_onRevealStatus);
+  late final AnimationController _fade = AnimationController(vsync: this, duration: _fadeDuration)
+    ..addStatusListener(_onFadeStatus);
   final Set<Sentence> _shown = {};
-  Sentence? _revealing;
-  List<String> _pieces = const [];
+  Sentence? _fading;
   bool _disableAnimations = false;
   bool _dependenciesReady = false;
 
@@ -45,7 +43,7 @@ class _LivePageState extends State<LivePage> with WidgetsBindingObserver, Single
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _live.addListener(_syncReveal);
+    _live.addListener(_syncFade);
     unawaited(_live.start());
   }
 
@@ -54,7 +52,7 @@ class _LivePageState extends State<LivePage> with WidgetsBindingObserver, Single
     super.didChangeDependencies();
     _dependenciesReady = true;
     _disableAnimations = MediaQuery.disableAnimationsOf(context);
-    _syncReveal();
+    _syncFade();
   }
 
   @override
@@ -65,14 +63,14 @@ class _LivePageState extends State<LivePage> with WidgetsBindingObserver, Single
 
   @override
   void dispose() {
-    _live.removeListener(_syncReveal);
-    _reveal.dispose();
+    _live.removeListener(_syncFade);
+    _fade.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _live.dispose();
     super.dispose();
   }
 
-  void _syncReveal() {
+  void _syncFade() {
     if (!_dependenciesReady) return;
     final translated = [
       for (final s in _live.transcript.sentences)
@@ -80,9 +78,8 @@ class _LivePageState extends State<LivePage> with WidgetsBindingObserver, Single
     ];
     if (translated.isEmpty) {
       _shown.clear();
-      _revealing = null;
-      _pieces = const [];
-      _reveal.stop();
+      _fading = null;
+      _fade.stop();
       return;
     }
     _shown.retainAll(translated);
@@ -91,57 +88,34 @@ class _LivePageState extends State<LivePage> with WidgetsBindingObserver, Single
         if (!_shown.contains(s)) s,
     ];
     if (pending.isEmpty) {
-      _revealing = null;
-      _pieces = const [];
-      _reveal.stop();
+      _fading = null;
+      _fade.stop();
       return;
     }
     if (_disableAnimations) {
       _shown.addAll(pending);
-      _revealing = null;
-      _pieces = const [];
-      _reveal.stop();
+      _fading = null;
+      _fade.stop();
       return;
     }
-    // If more sentences are waiting, finish earlier ones at once so the display never falls behind.
     if (pending.length > 1) {
       _shown.addAll(pending.sublist(0, pending.length - 1));
     }
-    final current = pending.last;
-    if (identical(current, _revealing)) return;
-    _revealing = current;
-    _pieces = revealPieces(current.translation!);
-    if (_pieces.length <= 1) {
-      _shown.add(current);
-      _revealing = null;
-      _pieces = const [];
-      _reveal.stop();
-      return;
-    }
-    final ms = min((_pieces.length - 1) * _msPerPiece, _maxRevealMs);
-    _reveal
+    final latest = pending.last;
+    if (identical(latest, _fading)) return;
+    _fading = latest;
+    _fade
       ..stop()
-      ..duration = Duration(milliseconds: ms)
       ..forward(from: 0);
   }
 
-  void _onRevealStatus(AnimationStatus status) {
+  void _onFadeStatus(AnimationStatus status) {
     if (status != AnimationStatus.completed) return;
-    if (_revealing case final sentence?) {
+    if (_fading case final sentence?) {
       _shown.add(sentence);
-      _revealing = null;
-      _pieces = const [];
+      _fading = null;
     }
     if (mounted) setState(() {});
-  }
-
-  int _visibleLength() {
-    final count = (_reveal.value * (_pieces.length - 1) + 1e-9).floor().clamp(0, _pieces.length - 1) + 1;
-    var length = 0;
-    for (var i = 0; i < count; i++) {
-      length += _pieces[i].length;
-    }
-    return length;
   }
 
   Future<void> _copy(String text) async {
@@ -241,13 +215,15 @@ class _LivePageState extends State<LivePage> with WidgetsBindingObserver, Single
       for (final s in transcript.sentences)
         if (s.translation != null) s,
     ];
+    final preview = _live.error == null ? _live.livePreview : '';
     final waiting =
         _live.error == null &&
+        preview.isEmpty &&
         (transcript.draft.trim().isNotEmpty || transcript.sentences.any((s) => s.translation == null));
     return ListenableBuilder(
-      listenable: _reveal,
+      listenable: _fade,
       builder: (context, _) {
-        final revealIndex = _revealing == null ? -1 : translated.indexOf(_revealing!);
+        final fadeIndex = _fading == null ? -1 : translated.indexOf(_fading!);
         return TextBox(
           label: language.name,
           language: language,
@@ -256,9 +232,10 @@ class _LivePageState extends State<LivePage> with WidgetsBindingObserver, Single
           fontSize: _textSizes[_textSize],
           fontWeight: FontWeight.w500,
           lines: [for (final s in translated) s.translation!],
+          preview: preview,
           waiting: waiting,
-          revealIndex: revealIndex,
-          revealedCharacters: revealIndex < 0 ? null : _visibleLength(),
+          fadeIndex: fadeIndex,
+          fadeOpacity: fadeIndex < 0 ? 1 : (0.25 + 0.75 * Curves.easeOut.transform(_fade.value)),
           hint: switch (_live.state) {
             LiveState.starting => 'Getting ready…',
             LiveState.listening => 'Speak ${_live.pair.spoken.name} now.\nThe translation appears here.',

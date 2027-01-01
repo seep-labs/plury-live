@@ -124,27 +124,8 @@ void main() {
     return live;
   }
 
-  /// Returns the opaque prefix of a [Text] (or [Text.rich]) widget.
-  String visibleText(WidgetTester tester, Finder finder) {
-    final widget = tester.widget<Text>(finder);
-    if (widget.data != null) return widget.data!;
-    final spans = (widget.textSpan! as TextSpan).children!.cast<TextSpan>();
-    return [
-      for (final s in spans)
-        if (s.style?.color != Colors.transparent) s.text ?? '',
-    ].join();
-  }
-
-  /// Returns the transparent suffix of a [Text] (or [Text.rich]) widget.
-  String hiddenText(WidgetTester tester, Finder finder) {
-    final widget = tester.widget<Text>(finder);
-    if (widget.data != null) return '';
-    final spans = (widget.textSpan! as TextSpan).children!.cast<TextSpan>();
-    return [
-      for (final s in spans)
-        if (s.style?.color == Colors.transparent) s.text ?? '',
-    ].join();
-  }
+  /// Returns the rendered opacity of a [Text] widget's foreground color.
+  double textAlpha(WidgetTester tester, Finder finder) => tester.widget<Text>(finder).style!.color!.a;
 
   Finder box(String label) => find.byWidgetPredicate((w) => w is TextBox && w.label == label);
   Finder inBox(String label, String text) => find.descendant(of: box(label), matching: find.text(text));
@@ -235,82 +216,120 @@ void main() {
     expect(LiveController.loudness(tone(12000)), 1);
   });
 
-  test('the draft is never translated, only finished sentences once each in order', () async {
-    final sound = _StepSound();
-    final recognizer = _FakeRecognizer();
-    final translator = _FakeTranslator();
-    final live = LiveController(
-      catalog: catalog,
-      store: ModelStore(Directory('none')),
-      pair: LanguagePair(catalog.language('en')!, catalog.language('de')!),
-      sound: sound,
-      keepScreenOn: (_) async {},
-      recognizer: recognizer,
-      translator: translator,
-    );
-    await live.start();
+  test(
+    'throttles the muted live preview, translates finished sentences once each in order, and finishes on stop',
+    () async {
+      final sound = _StepSound();
+      final recognizer = _FakeRecognizer();
+      final translator = _FakeTranslator();
+      final live = LiveController(
+        catalog: catalog,
+        store: ModelStore(Directory('none')),
+        pair: LanguagePair(catalog.language('en')!, catalog.language('de')!),
+        sound: sound,
+        keepScreenOn: (_) async {},
+        recognizer: recognizer,
+        translator: translator,
+      );
+      await live.start();
 
-    recognizer.replies.addAll([
-      [
-        {
-          'type': 'partial',
-          'open': [
-            {'text': 'Hello'},
-          ],
-          'tail': [
-            {'text': 'there'},
-          ],
-        },
-      ],
-      [
-        {
-          'type': 'commit',
-          'words': [
-            {'text': 'Hello'},
-          ],
-        },
+      // First 3 steps (300 ms): does not jitter-translate partials yet.
+      recognizer.replies.addAll([
+        [
+          {
+            'type': 'partial',
+            'open': [
+              {'text': 'Hello'},
+            ],
+            'tail': [
+              {'text': 'there'},
+            ],
+          },
+        ],
+        [
+          {
+            'type': 'commit',
+            'words': [
+              {'text': 'Hello'},
+            ],
+          },
+          {
+            'type': 'partial',
+            'open': [
+              {'text': 'world'},
+            ],
+            'tail': const [],
+          },
+        ],
+        const [],
+      ]);
+      sound.sendStep();
+      sound.sendStep();
+      sound.sendStep();
+      await Future<void>.delayed(Duration.zero);
+
+      expect(live.transcript.draft, 'Hello world');
+      expect(live.livePreview, isEmpty);
+      expect(translator.translated, isEmpty);
+
+      // 4th step (400 ms): first muted live preview appears; translatedText (for Copy) stays empty.
+      sound.sendStep();
+      await Future<void>.delayed(Duration.zero);
+      expect(live.livePreview, 'T:Hello world');
+      expect(live.translatedText, isEmpty);
+      expect(translator.translated, ['Hello world']);
+
+      // Further changes within previewSteps (800 ms) are throttled and not translated immediately.
+      recognizer.replies.add([
         {
           'type': 'partial',
           'open': [
             {'text': 'world'},
+            {'text': 'today'},
           ],
           'tail': const [],
         },
-      ],
-    ]);
-    sound.sendStep();
-    sound.sendStep();
-    await Future<void>.delayed(Duration.zero);
+      ]);
+      for (var i = 0; i < LiveController.previewSteps - 1; i++) {
+        sound.sendStep();
+      }
+      await Future<void>.delayed(Duration.zero);
+      expect(translator.translated, ['Hello world']);
 
-    expect(live.transcript.draft, 'Hello world');
-    expect(translator.translated, isEmpty);
+      // Once previewSteps elapse, the muted preview refreshes once.
+      sound.sendStep();
+      await Future<void>.delayed(Duration.zero);
+      expect(live.livePreview, 'T:Hello world today');
+      expect(translator.translated, ['Hello world', 'Hello world today']);
 
-    recognizer.replies.add([
-      {
-        'type': 'commit',
-        'words': [
-          {'text': 'world.'},
-          {'text': 'Second'},
-          {'text': 'sentence.'},
-          {'text': 'Still'},
-        ],
-      },
-    ]);
-    sound.sendStep();
-    await Future<void>.delayed(Duration.zero);
+      // Finishing sentences translates them in order and clears the stale preview.
+      recognizer.replies.add([
+        {
+          'type': 'commit',
+          'words': [
+            {'text': 'world.'},
+            {'text': 'Second'},
+            {'text': 'sentence.'},
+            {'text': 'Still'},
+          ],
+        },
+      ]);
+      sound.sendStep();
+      await Future<void>.delayed(Duration.zero);
 
-    expect(translator.translated, ['Hello world.', 'Second sentence.']);
-    expect(live.transcript.sentences.map((s) => s.translation), ['T:Hello world.', 'T:Second sentence.']);
-    expect(live.transcript.draft, 'Still');
+      expect(live.transcript.sentences.map((s) => s.translation), ['T:Hello world.', 'T:Second sentence.']);
+      expect(live.livePreview, isEmpty);
+      expect(live.transcript.draft, 'Still');
 
-    // Stopping finishes and translates the last sentence.
-    await live.stop();
-    expect(translator.translated, ['Hello world.', 'Second sentence.', 'Still']);
-    expect(live.transcript.sentences.last.translation, 'T:Still');
-    live.dispose();
-  });
+      // Stopping finishes and translates the last sentence.
+      await live.stop();
+      expect(live.transcript.sentences.map((s) => s.translation), ['T:Hello world.', 'T:Second sentence.', 'T:Still']);
+      expect(live.livePreview, isEmpty);
+      live.dispose();
+    },
+  );
 
-  test('a two-second pause finishes committed words, but never open words', () async {
+  test('a pause finishes committed words, but never open words', () async {
     final sound = _StepSound();
     final recognizer = _FakeRecognizer();
     final translator = _FakeTranslator();
@@ -325,7 +344,7 @@ void main() {
     );
     await live.start();
 
-    // 1. Committed words with empty open: stays open for 19 steps, finishes on the 20th.
+    // 1. Committed words with empty open: stays open until pauseSteps, finishes on that step.
     recognizer.replies.add([
       {
         'type': 'commit',
@@ -341,14 +360,13 @@ void main() {
     }
     await Future<void>.delayed(Duration.zero);
     expect(live.transcript.sentences, isEmpty);
-    expect(translator.translated, isEmpty);
 
     sound.sendStep();
     await Future<void>.delayed(Duration.zero);
     expect(live.transcript.sentences.map((s) => s.text), ['Wait here']);
-    expect(translator.translated, ['Wait here']);
+    expect(live.transcript.sentences.single.translation, 'T:Wait here');
 
-    // 2. Open words present: even after more than 2 seconds, never finishes early, so later commit has no duplicates.
+    // 2. Open words present: even past pauseSteps, never finishes early, so later commit has no duplicates.
     recognizer.replies.add([
       {
         'type': 'commit',
@@ -384,46 +402,13 @@ void main() {
     sound.sendStep();
     await Future<void>.delayed(Duration.zero);
     expect(live.transcript.sentences.map((s) => s.text), ['Wait here', 'Going home.']);
-    expect(translator.translated, ['Wait here', 'Going home.']);
+    expect(live.transcript.sentences.last.translation, 'T:Going home.');
 
     await live.stop();
     live.dispose();
   });
 
-  testWidgets('shows at most one quiet ellipsis while speaking or translating', (tester) async {
-    final live = await open(tester);
-    live.speak([
-      {
-        'type': 'partial',
-        'open': [
-          {'text': 'سلام'},
-        ],
-        'tail': const [],
-      },
-    ]);
-    await tester.pump();
-    expect(inBox('English', '…'), findsOneWidget);
-    expect(inBox('Persian', 'سلام'), findsOneWidget);
-
-    // Two untranslated sentences plus a live draft: still only one "…".
-    live.transcript.sentences.addAll([Sentence('یک.'), Sentence('دو.')]);
-    live.notifyListeners();
-    await tester.pump();
-    expect(inBox('English', '…'), findsOneWidget);
-    final ellipsis = tester.widget<Text>(inBox('English', '…'));
-    expect(ellipsis.style!.color!.a, lessThan(0.9));
-
-    // Once all sentences are translated and draft is empty, the ellipsis disappears.
-    live.transcript.clear();
-    live.say('یک.', 'One.');
-    await tester.pump();
-    expect(inBox('English', '…'), findsNothing);
-    expect(inBox('English', 'One.'), findsOneWidget);
-  });
-
-  testWidgets('reveals word by word without jumping, catches up, animates only once, and feeds accessibility/copy', (
-    tester,
-  ) async {
+  testWidgets('shows pulsing dots while waiting, then a muted italic preview that never enters Copy', (tester) async {
     String? copied;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
       if (call.method == 'Clipboard.setData') {
@@ -433,157 +418,103 @@ void main() {
     });
     addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
 
-    final semantics = tester.ensureSemantics();
-    try {
-      final live = await open(tester);
-      const sentence = 'One two three four';
-      live.say('یک دو سه چهار', sentence);
-      await tester.pump();
-
-      final finder = inBox('English', sentence);
-      expect(finder, findsOneWidget);
-      // First word is visible right away; the rest are laid out transparently.
-      expect(visibleText(tester, finder), 'One ');
-      expect(hiddenText(tester, finder), 'two three four');
-      final initialSize = tester.getSize(finder);
-
-      // Screen readers and copy button get the full text immediately.
-      expect(tester.getSemantics(finder).label, sentence);
-      await tester.tap(find.byTooltip('Copy translation'));
-      await tester.pump();
-      expect(copied, sentence);
-
-      // After 50 ms, second word is revealed and the box size did not jump.
-      await tester.pump(const Duration(milliseconds: 50));
-      expect(visibleText(tester, finder), 'One two ');
-      expect(hiddenText(tester, finder), 'three four');
-      expect(tester.getSize(finder), initialSize);
-
-      // If a second sentence arrives while the first is still revealing, the first finishes at once.
-      const second = 'Five six seven';
-      live.say('پنج شش هفت', second);
-      await tester.pump();
-      expect(visibleText(tester, finder), sentence);
-      expect(hiddenText(tester, finder), isEmpty);
-      final secondFinder = inBox('English', second);
-      expect(visibleText(tester, secondFinder), 'Five ');
-      expect(hiddenText(tester, secondFinder), 'six seven');
-
-      // Finish revealing the second sentence.
-      await tester.pumpAndSettle();
-      expect(visibleText(tester, secondFinder), second);
-      expect(hiddenText(tester, secondFinder), isEmpty);
-
-      // Changing text size does not re-animate.
-      await tester.tap(find.byTooltip('Text size'));
-      await tester.pump();
-      expect(hiddenText(tester, secondFinder), isEmpty);
-
-      // Rotating the screen does not re-animate.
-      tester.view.physicalSize = const Size(915, 412);
-      await tester.pump();
-      expect(hiddenText(tester, secondFinder), isEmpty);
-
-      // Scrolling off-screen and back does not re-animate.
-      tester.view.physicalSize = const Size(412, 915);
-      await tester.pump();
-      for (var i = 0; i < 30; i++) {
-        live.say('جمله $i', 'Extra line $i');
-      }
-      await tester.pumpAndSettle();
-      await tester.drag(inBox('English', 'Extra line 29'), const Offset(0, 600));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Newest'));
-      await tester.pump();
-      expect(hiddenText(tester, inBox('English', 'Extra line 29')), isEmpty);
-    } finally {
-      semantics.dispose();
-    }
-  });
-
-  testWidgets('caps reveal time at 1.2 seconds for long sentences', (tester) async {
     final live = await open(tester);
-    final long = List.generate(40, (i) => 'word$i').join(' ');
-    live.say('جمله طولانی', long);
-    await tester.pump();
+    live.say('سلام.', 'Hello.');
+    await tester.pumpAndSettle();
 
-    final finder = inBox('English', long);
-    expect(hiddenText(tester, finder), isNotEmpty);
-
-    await tester.pump(const Duration(milliseconds: 1200));
+    live.speak([
+      {
+        'type': 'partial',
+        'open': [
+          {'text': 'چطوری'},
+        ],
+        'tail': const [],
+      },
+    ]);
     await tester.pump();
-    expect(hiddenText(tester, finder), isEmpty);
-    expect(visibleText(tester, finder), long);
+    expect(inBox('English', '...'), findsOneWidget);
+    expect(inBox('Persian', 'چطوری'), findsOneWidget);
+
+    // Two untranslated sentences plus a live draft: still only one waiting mark.
+    live.transcript.sentences.addAll([Sentence('یک.'), Sentence('دو.')]);
+    live.notifyListeners();
+    await tester.pump();
+    expect(inBox('English', '...'), findsOneWidget);
+
+    // Once a muted live preview arrives, it replaces the dots and is visually softer/italic.
+    live.livePreview = 'How are you';
+    live.notifyListeners();
+    await tester.pump();
+    expect(inBox('English', '...'), findsNothing);
+    final previewWidget = tester.widget<Text>(inBox('English', 'How are you'));
+    final solidWidget = tester.widget<Text>(inBox('English', 'Hello.'));
+    expect(previewWidget.style!.fontStyle, FontStyle.italic);
+    expect(previewWidget.style!.fontSize!, lessThan(solidWidget.style!.fontSize!));
+    expect(previewWidget.style!.color!.a, lessThan(solidWidget.style!.color!.a));
+
+    // Copy button copies only settled translations, never the muted preview.
+    await tester.tap(find.byTooltip('Copy translation'));
+    await tester.pump();
+    expect(copied, 'Hello.');
   });
 
-  testWidgets('shows translations at once when animations are turned off', (tester) async {
-    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
-    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-
+  testWidgets('fades newly settled sentences gently once, and skips animation when disabled', (tester) async {
     final live = await open(tester);
     const sentence = 'One two three four';
     live.say('یک دو سه چهار', sentence);
     await tester.pump();
 
     final finder = inBox('English', sentence);
-    expect(visibleText(tester, finder), sentence);
-    expect(hiddenText(tester, finder), isEmpty);
+    expect(finder, findsOneWidget);
+    expect(textAlpha(tester, finder), lessThan(0.5));
+
+    await tester.pumpAndSettle();
+    expect(textAlpha(tester, finder), closeTo(1.0, 0.01));
+
+    // Changing text size or rotating does not re-fade an already-shown sentence.
+    await tester.tap(find.byTooltip('Text size'));
+    await tester.pump();
+    expect(textAlpha(tester, finder), closeTo(1.0, 0.01));
+
+    tester.view.physicalSize = const Size(915, 412);
+    await tester.pump();
+    expect(textAlpha(tester, finder), closeTo(1.0, 0.01));
   });
 
-  testWidgets('reveals right-to-left Persian translations without splitting words', (tester) async {
-    final live = await open(tester, spoken: 'en', read: 'fa');
-    const persian = 'سلام، می‌خواهم به خانه بروم.';
-    live.say('Hello, I want to go home.', persian);
+  testWidgets('shows translations and static ellipsis immediately when animations are turned off', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
+    final live = await open(tester);
+    const sentence = 'One two three four';
+    live.say('یک دو سه چهار', sentence);
+    live.speak([
+      {
+        'type': 'partial',
+        'open': [
+          {'text': 'بعدی'},
+        ],
+        'tail': const [],
+      },
+    ]);
     await tester.pump();
 
-    final finder = inBox('Persian', persian);
-    expect(visibleText(tester, finder), 'سلام، ');
-    expect(hiddenText(tester, finder), 'می‌خواهم به خانه بروم.');
+    expect(textAlpha(tester, inBox('English', sentence)), closeTo(1.0, 0.01));
+    expect(inBox('English', '…'), findsOneWidget);
+  });
+
+  testWidgets('renders right-to-left Persian translations and muted preview cleanly', (tester) async {
+    final live = await open(tester, spoken: 'en', read: 'fa');
+    live.say('Hello.', 'سلام.');
+    live.livePreview = 'می‌خواهم به خانه';
+    live.notifyListeners();
+    await tester.pumpAndSettle();
+
+    final finder = inBox('Persian', 'می‌خواهم به خانه');
+    expect(finder, findsOneWidget);
     final directionality = tester.widget<Directionality>(
       find.ancestor(of: finder, matching: find.byType(Directionality)).first,
     );
     expect(directionality.textDirection, TextDirection.rtl);
-
-    await tester.pump(const Duration(milliseconds: 50));
-    expect(visibleText(tester, finder), 'سلام، می‌خواهم ');
-    await tester.pumpAndSettle();
-    expect(visibleText(tester, finder), persian);
   });
-
-  test(
-    'revealPieces splits spaceless scripts into small groups without breaking characters or Arabic/Persian words',
-    () {
-      // English & Persian/Arabic: split only at spaces, keeping ZWNJ and diacritics intact.
-      expect(revealPieces('Hello world.'), ['Hello ', 'world.']);
-      expect(revealPieces('سلام، می‌خواهم بروم.'), ['سلام، ', 'می‌خواهم ', 'بروم.']);
-      expect(revealPieces('السَّلَامُ عَلَيْكُمْ'), ['السَّلَامُ ', 'عَلَيْكُمْ']);
-
-      // Chinese & Japanese: small groups of characters, punctuation attached.
-      final zh = revealPieces('今天天气很好，我们去散步吧。');
-      expect(zh.length, greaterThan(3));
-      expect(zh.join(), '今天天气很好，我们去散步吧。');
-
-      final ja = revealPieces('今日はとてもいい天気ですね。');
-      expect(ja.length, greaterThan(3));
-      expect(ja.join(), '今日はとてもいい天気ですね。');
-
-      // Thai: small groups of grapheme clusters, never splitting combining vowels/tones or SARA AM.
-      const thaiText = 'สวัสดีครับน้ำร้อนมาก';
-      final th = revealPieces(thaiText);
-      expect(th.length, greaterThan(2));
-      expect(th.join(), thaiText);
-      for (final piece in th) {
-        expect(piece.startsWith('\u0E31'), isFalse);
-        expect(piece.startsWith('\u0E33'), isFalse);
-        expect(piece.startsWith('\u0E35'), isFalse);
-        expect(piece.startsWith('\u0E49'), isFalse);
-      }
-
-      // Surrogate pairs (CJK Extension B): never split a character.
-      const extB = '𠀀𠀁𠀂𠀃';
-      final extPieces = revealPieces(extB);
-      expect(extPieces, ['𠀀𠀁', '𠀂𠀃']);
-      expect(extPieces.join(), extB);
-    },
-  );
 }

@@ -60,6 +60,9 @@ class LiveController extends ChangeNotifier {
   final Future<void> Function(bool on) keepScreenOn;
 
   final transcript = Transcript();
+
+  /// Muted live preview of the sentence still being spoken; never replaces finished translations.
+  String livePreview = '';
   LiveState state = LiveState.idle;
   String? error;
 
@@ -73,6 +76,10 @@ class LiveController extends ChangeNotifier {
   final _waiting = Queue<Sentence>();
   String _lastDraft = '';
   int _quietSteps = 0;
+  String _previewedDraft = '';
+  int _stepsSincePreview = 0;
+  bool _previewDue = false;
+  bool _stalePreview = false;
   Future<void>? _translating;
   Future<void> _recognizing = Future.value();
   final _buffer = BytesBuilder(copy: false);
@@ -81,9 +88,16 @@ class LiveController extends ChangeNotifier {
   /// 100 ms of sound per step, so the work between isolates stays small.
   static const _stepBytes = 16000 * 2 ~/ 10;
 
-  /// Finish a sentence after about two seconds of sound without a change in the draft.
+  /// Finish a sentence after about 1.5 seconds of sound without a change in the draft.
   @visibleForTesting
-  static const pauseSteps = 20;
+  static const pauseSteps = 15;
+
+  /// How often (in 100 ms sound steps) the muted live preview may refresh while speaking.
+  @visibleForTesting
+  static const previewSteps = 8;
+
+  /// First preview of a new sentence appears after about 0.4 s of speech.
+  static const _firstPreviewSteps = 4;
 
   static Future<void> _keepScreenOn(bool on) => WakelockPlus.toggle(enable: on);
 
@@ -102,6 +116,7 @@ class LiveController extends ChangeNotifier {
       if (_disposed) return;
       _lastDraft = transcript.draft;
       _quietSteps = 0;
+      _stepsSincePreview = 0;
       _subscription = stream.listen(_onSound, onError: (Object e) => _fail(e));
       _setState(LiveState.listening);
       await keepScreenOn(true);
@@ -132,8 +147,10 @@ class LiveController extends ChangeNotifier {
   void clear() {
     transcript.clear();
     _waiting.clear();
-    _lastDraft = '';
-    _quietSteps = 0;
+    livePreview = '';
+    _lastDraft = _previewedDraft = '';
+    _quietSteps = _stepsSincePreview = 0;
+    _previewDue = _stalePreview = false;
     notifyListeners();
   }
 
@@ -217,27 +234,75 @@ class LiveController extends ChangeNotifier {
         }
       }
     }
-    if (events.isEmpty && !last && finished.isEmpty) return;
+
+    final trimmedDraft = transcript.draft.trim();
     if (finished.isNotEmpty) {
+      // Keep the muted preview visible until the finished sentence translates, avoiding a flash back to dots.
+      _stalePreview = livePreview.isNotEmpty;
+      _previewedDraft = '';
+      _stepsSincePreview = 0;
+      _previewDue = false;
       _waiting.addAll(finished);
       _translating ??= _translate();
+    } else if (last || trimmedDraft.isEmpty) {
+      if (_waiting.isEmpty) livePreview = '';
+      _previewedDraft = '';
+      _stepsSincePreview = 0;
+      _previewDue = false;
+    } else if (steps > 0) {
+      _stepsSincePreview += steps;
+      final needed = _previewedDraft.isEmpty ? _firstPreviewSteps : previewSteps;
+      if (_stepsSincePreview >= needed && trimmedDraft != _previewedDraft) {
+        _previewDue = true;
+        _translating ??= _translate();
+      }
     }
+
+    if (events.isEmpty && !last && finished.isEmpty) return;
     notifyListeners();
   }
 
-  /// Translates finished sentences once each, in order.
+  /// Translates finished sentences once each in order, then refreshes the muted live preview at a calm pace.
   Future<void> _translate() async {
     try {
-      while (!_disposed && error == null && _waiting.isNotEmpty) {
-        final sentence = _waiting.removeFirst();
-        sentence.translation = await _translator!.translate(withWesternDigits(sentence.text));
-        if (!_disposed) notifyListeners();
+      while (!_disposed && error == null) {
+        if (_waiting.isNotEmpty) {
+          final sentence = _waiting.removeFirst();
+          sentence.translation = await _translator!.translate(withWesternDigits(sentence.text));
+          if (_stalePreview) {
+            livePreview = '';
+            _stalePreview = false;
+          }
+          if (!_disposed) notifyListeners();
+        } else if (_previewDue) {
+          _previewDue = false;
+          final draft = transcript.draft.trim();
+          if (draft.isEmpty) {
+            if (livePreview.isNotEmpty) {
+              livePreview = '';
+              if (!_disposed) notifyListeners();
+            }
+            _previewedDraft = '';
+            break;
+          }
+          if (draft == _previewedDraft) break;
+          final preview = await _translator!.translate(withWesternDigits(draft));
+          _previewedDraft = draft;
+          _stepsSincePreview = 0;
+          if (!_disposed && _waiting.isEmpty && transcript.draft.trim().isNotEmpty) {
+            livePreview = preview;
+            _stalePreview = false;
+            notifyListeners();
+          }
+        } else {
+          break;
+        }
       }
     } catch (e) {
       _fail(e);
     } finally {
       _translating = null;
-      if (!_disposed && error == null && _waiting.isNotEmpty) {
+      if (!_disposed && error == null && (_waiting.isNotEmpty || _previewDue)) {
         _translating = _translate();
       }
     }
