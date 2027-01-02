@@ -7,6 +7,7 @@ in the engine are in `assets/engine_licenses.txt`, and the app shows them on its
 | Component | Used for | Licence | Upstream |
 | --- | --- | --- | --- |
 | TinyASR, code and models, at `39021c5` | Speech recognition | GPL-3.0-or-later | <https://github.com/dkaraush/tinyasr> |
+| TinyTranslate, code and models, at `7a5531c` | Translation engine and models | Apache-2.0 | <https://github.com/dkaraush/tinytranslate> |
 | YODAS v3 (training data of the TinyASR models) | Attribution | CC BY 3.0 | <https://huggingface.co/datasets/espnet/yodas3> |
 | Silero VAD | Finding speech | MIT | <https://github.com/snakers4/silero-vad> |
 | Bergamot Translator, Mozilla's version | Translation engine | MPL-2.0 | <https://github.com/mozilla/translations> |
