@@ -14,6 +14,7 @@ SPM = LIBS / 'sentencepiece'
 
 # Name -> licence file. Those with a header instead carry their licence in the first comment of a source file.
 FILES = {
+    'TinyTranslate': THIRD_PARTY / 'tinytranslate/LICENSE',
     'Bergamot Translator (Mozilla)': BERGAMOT / 'LICENSE',
     'Marian': MARIAN / 'LICENSE.md',
     'PCRE2': THIRD_PARTY / 'pcre2/LICENCE.md',
