@@ -18,8 +18,9 @@ feedback, if you write some.
 ## Built on
 
 - [TinyASR](https://github.com/dkaraush/tinyasr) for speech recognition
+- [TinyTranslate](https://github.com/dkaraush/tinytranslate) for direct offline translation
 - [Firefox Translations](https://github.com/mozilla/translations) models and the
-  [Bergamot](https://github.com/browsermt/bergamot-translator) engine for translation
+  [Bergamot](https://github.com/browsermt/bergamot-translator) engine as an alternative translation option
 - [Silero VAD](https://github.com/snakers4/silero-vad) to find speech in the sound
 
 Their licences are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
