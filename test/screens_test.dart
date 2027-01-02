@@ -54,16 +54,23 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Download ('), findsOneWidget);
-    expect(find.textContaining('through English'), findsOneWidget);
+    // TinyTranslate is the default and translates directly without pivoting through English.
+    expect(find.textContaining('through English'), findsNothing);
   });
 
   testWidgets('remembers the languages, and starts without a download when the models are there', (tester) async {
-    await open(tester, spoken: 'fa', read: 'en', downloaded: ['vad', 'speech/fa', 'translation/fa-en']);
+    await open(
+      tester,
+      spoken: 'fa',
+      read: 'en',
+      downloaded: ['vad', 'speech/fa', 'tinytranslate/core', 'tinytranslate/fa', 'tinytranslate/en'],
+    );
     expect(find.text('Persian'), findsOneWidget);
     expect(find.text('Start'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Swap languages'));
     await tester.pump();
+    // Swapping to English speech needs the English speech pack.
     expect(find.textContaining('Download ('), findsOneWidget);
   });
 
@@ -92,5 +99,28 @@ void main() {
     await tester.pump();
     expect(find.text('Speech: Persian'), findsNothing);
     expect(find.text('Persian to English'), findsOneWidget);
+  });
+
+  testWidgets('switching translation engine in Settings persists and switches required packs', (tester) async {
+    await open(tester, spoken: 'fa', read: 'de', downloaded: ['vad', 'speech/fa']);
+    // Default is TinyTranslate (no English pivot).
+    expect(find.textContaining('through English'), findsNothing);
+
+    // Switch to Mozilla (Fast): shows English pivot warning.
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('TinyTranslate (Recommended)'), findsOneWidget);
+    expect(find.text('Mozilla (Fast)'), findsOneWidget);
+
+    await tester.tap(find.text('Mozilla (Fast)'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('through English'), findsOneWidget);
+
+    // Switch back to TinyTranslate: direct translation again.
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('TinyTranslate (Recommended)'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('through English'), findsNothing);
   });
 }

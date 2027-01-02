@@ -1,0 +1,18 @@
+# Combines tinyasr and tinytranslate into one static library so Rust's std is linked once.
+[package]
+name = "plury_rust"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+tinyasr = { path = "../../third_party/tinyasr", features = ["c-api"] }
+tinytranslate = { path = "../../third_party/tinytranslate", features = ["c-api"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

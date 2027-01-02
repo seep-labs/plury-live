@@ -5,6 +5,7 @@ set -euo pipefail
 
 TRANSLATIONS_REV=69c16b73f5e907466799d79e14b8df2241479c41
 PCRE2_TAG=pcre2-10.47
+TINYTRANSLATE_REV=7a5531ca12c0712394664dd7dc9f94d888c9a6c5
 
 cd "$(dirname "$0")/../third_party"
 
@@ -16,12 +17,13 @@ fetch() { # directory, repository, revision, [paths to check out]
     git -C "$dir" remote add origin "$url"
   fi
   if [ $# -gt 0 ]; then git -C "$dir" sparse-checkout set "$@"; fi
-  git -C "$dir" fetch -q --depth 1 origin "$rev"
+  git -C "$dir" fetch -q --depth 1 --filter=blob:none origin "$rev"
   git -C "$dir" checkout -q --force FETCH_HEAD
 }
 
 fetch translations https://github.com/mozilla/translations "$TRANSLATIONS_REV" inference
 fetch pcre2 https://github.com/PCRE2Project/pcre2 "$PCRE2_TAG"
+fetch tinytranslate https://github.com/dkaraush/tinytranslate "$TINYTRANSLATE_REV" src include
 
 # Only the submodules a phone build needs, not the training ones.
 marian=inference/marian-fork/src/3rd_party

@@ -17,7 +17,8 @@
     "code": "af"
    },
    "toEnglish": "af-en",
-   "fromEnglish": "en-af"
+   "fromEnglish": "en-af",
+   "tinyTranslate": "af"
   },
   {
    "code": "ar",
@@ -28,7 +29,8 @@
     "code": "ar"
    },
    "toEnglish": "ar-en",
-   "fromEnglish": "en-ar"
+   "fromEnglish": "en-ar",
+   "tinyTranslate": "ar"
   },
   {
    "code": "az",
@@ -38,7 +40,8 @@
     "model": "tr-az",
     "code": "az"
    },
-   "fromEnglish": "en-az"
+   "fromEnglish": "en-az",
+   "tinyTranslate": "az"
   },
   {
    "code": "be",
@@ -49,7 +52,8 @@
     "code": "be"
    },
    "toEnglish": "be-en",
-   "fromEnglish": "en-be"
+   "fromEnglish": "en-be",
+   "tinyTranslate": "be"
   },
   {
    "code": "bg",
@@ -60,7 +64,8 @@
     "code": "bg"
    },
    "toEnglish": "bg-en",
-   "fromEnglish": "en-bg"
+   "fromEnglish": "en-bg",
+   "tinyTranslate": "bg"
   },
   {
    "code": "bn",
@@ -71,7 +76,8 @@
     "code": "bn"
    },
    "toEnglish": "bn-en",
-   "fromEnglish": "en-bn"
+   "fromEnglish": "en-bn",
+   "tinyTranslate": "bn"
   },
   {
    "code": "bs",
@@ -82,14 +88,16 @@
     "code": "bs"
    },
    "toEnglish": "hbs-en",
-   "fromEnglish": "en-bs"
+   "fromEnglish": "en-bs",
+   "tinyTranslate": "bs"
   },
   {
    "code": "ca",
    "name": "Catalan",
    "nativeName": "Català",
    "toEnglish": "ca-en",
-   "fromEnglish": "en-ca"
+   "fromEnglish": "en-ca",
+   "tinyTranslate": "ca"
   },
   {
    "code": "cs",
@@ -100,7 +108,8 @@
     "code": "cs"
    },
    "toEnglish": "cs-en",
-   "fromEnglish": "en-cs"
+   "fromEnglish": "en-cs",
+   "tinyTranslate": "cs"
   },
   {
    "code": "da",
@@ -111,7 +120,8 @@
     "code": "da"
    },
    "toEnglish": "da-en",
-   "fromEnglish": "en-da"
+   "fromEnglish": "en-da",
+   "tinyTranslate": "da"
   },
   {
    "code": "de",
@@ -122,7 +132,8 @@
     "code": "de"
    },
    "toEnglish": "de-en",
-   "fromEnglish": "en-de"
+   "fromEnglish": "en-de",
+   "tinyTranslate": "de"
   },
   {
    "code": "el",
@@ -133,7 +144,8 @@
     "code": "el"
    },
    "toEnglish": "el-en",
-   "fromEnglish": "en-el"
+   "fromEnglish": "en-el",
+   "tinyTranslate": "el"
   },
   {
    "code": "en",
@@ -142,7 +154,8 @@
    "speech": {
     "model": "en-es-it-pt",
     "code": "en"
-   }
+   },
+   "tinyTranslate": "en"
   },
   {
    "code": "es",
@@ -153,7 +166,8 @@
     "code": "es"
    },
    "toEnglish": "es-en",
-   "fromEnglish": "en-es"
+   "fromEnglish": "en-es",
+   "tinyTranslate": "es"
   },
   {
    "code": "et",
@@ -164,7 +178,8 @@
     "code": "et"
    },
    "toEnglish": "et-en",
-   "fromEnglish": "en-et"
+   "fromEnglish": "en-et",
+   "tinyTranslate": "et"
   },
   {
    "code": "eu",
@@ -182,7 +197,8 @@
     "code": "fa"
    },
    "toEnglish": "fa-en",
-   "fromEnglish": "en-fa"
+   "fromEnglish": "en-fa",
+   "tinyTranslate": "fa"
   },
   {
    "code": "fi",
@@ -193,7 +209,8 @@
     "code": "fi"
    },
    "toEnglish": "fi-en",
-   "fromEnglish": "en-fi"
+   "fromEnglish": "en-fi",
+   "tinyTranslate": "fi"
   },
   {
    "code": "fr",
@@ -204,14 +221,16 @@
     "code": "fr"
    },
    "toEnglish": "fr-en",
-   "fromEnglish": "en-fr"
+   "fromEnglish": "en-fr",
+   "tinyTranslate": "fr"
   },
   {
    "code": "gl",
    "name": "Galician",
    "nativeName": "Galego",
    "toEnglish": "gl-en",
-   "fromEnglish": "en-gl"
+   "fromEnglish": "en-gl",
+   "tinyTranslate": "gl"
   },
   {
    "code": "gu",
@@ -222,7 +241,8 @@
     "code": "gu"
    },
    "toEnglish": "gu-en",
-   "fromEnglish": "en-gu"
+   "fromEnglish": "en-gu",
+   "tinyTranslate": "gu"
   },
   {
    "code": "he",
@@ -233,7 +253,8 @@
     "code": "he"
    },
    "toEnglish": "he-en",
-   "fromEnglish": "en-he"
+   "fromEnglish": "en-he",
+   "tinyTranslate": "he"
   },
   {
    "code": "hi",
@@ -244,7 +265,8 @@
     "code": "hi"
    },
    "toEnglish": "hi-en",
-   "fromEnglish": "en-hi"
+   "fromEnglish": "en-hi",
+   "tinyTranslate": "hi"
   },
   {
    "code": "hr",
@@ -255,7 +277,8 @@
     "code": "hr"
    },
    "toEnglish": "hbs-en",
-   "fromEnglish": "en-hr"
+   "fromEnglish": "en-hr",
+   "tinyTranslate": "hr"
   },
   {
    "code": "hu",
@@ -266,7 +289,8 @@
     "code": "hu"
    },
    "toEnglish": "hu-en",
-   "fromEnglish": "en-hu"
+   "fromEnglish": "en-hu",
+   "tinyTranslate": "hu"
   },
   {
    "code": "id",
@@ -277,7 +301,8 @@
     "code": "id"
    },
    "toEnglish": "id-en",
-   "fromEnglish": "en-id"
+   "fromEnglish": "en-id",
+   "tinyTranslate": "id"
   },
   {
    "code": "is",
@@ -288,7 +313,8 @@
     "code": "is"
    },
    "toEnglish": "is-en",
-   "fromEnglish": "en-is"
+   "fromEnglish": "en-is",
+   "tinyTranslate": "is"
   },
   {
    "code": "it",
@@ -299,7 +325,8 @@
     "code": "it"
    },
    "toEnglish": "it-en",
-   "fromEnglish": "en-it"
+   "fromEnglish": "en-it",
+   "tinyTranslate": "it"
   },
   {
    "code": "ja",
@@ -310,7 +337,8 @@
     "code": "ja"
    },
    "toEnglish": "ja-en",
-   "fromEnglish": "en-ja"
+   "fromEnglish": "en-ja",
+   "tinyTranslate": "ja"
   },
   {
    "code": "kn",
@@ -321,7 +349,8 @@
     "code": "kn"
    },
    "toEnglish": "kn-en",
-   "fromEnglish": "en-kn"
+   "fromEnglish": "en-kn",
+   "tinyTranslate": "kn"
   },
   {
    "code": "ko",
@@ -332,7 +361,8 @@
     "code": "ko"
    },
    "toEnglish": "ko-en",
-   "fromEnglish": "en-ko"
+   "fromEnglish": "en-ko",
+   "tinyTranslate": "ko"
   },
   {
    "code": "lt",
@@ -343,7 +373,8 @@
     "code": "lt"
    },
    "toEnglish": "lt-en",
-   "fromEnglish": "en-lt"
+   "fromEnglish": "en-lt",
+   "tinyTranslate": "lt"
   },
   {
    "code": "lv",
@@ -354,7 +385,8 @@
     "code": "lv"
    },
    "toEnglish": "lv-en",
-   "fromEnglish": "en-lv"
+   "fromEnglish": "en-lv",
+   "tinyTranslate": "lv"
   },
   {
    "code": "ml",
@@ -365,7 +397,8 @@
     "code": "ml"
    },
    "toEnglish": "ml-en",
-   "fromEnglish": "en-ml"
+   "fromEnglish": "en-ml",
+   "tinyTranslate": "ml"
   },
   {
    "code": "mr",
@@ -376,7 +409,8 @@
     "code": "mr"
    },
    "toEnglish": "mr-en",
-   "fromEnglish": "en-mr"
+   "fromEnglish": "en-mr",
+   "tinyTranslate": "mr"
   },
   {
    "code": "ms",
@@ -387,7 +421,8 @@
     "code": "ms"
    },
    "toEnglish": "ms-en",
-   "fromEnglish": "en-ms"
+   "fromEnglish": "en-ms",
+   "tinyTranslate": "ms"
   },
   {
    "code": "nb",
@@ -398,7 +433,8 @@
     "code": "no-Bokmål"
    },
    "toEnglish": "nb-en",
-   "fromEnglish": "en-nb"
+   "fromEnglish": "en-nb",
+   "tinyTranslate": "no"
   },
   {
    "code": "nl",
@@ -409,7 +445,8 @@
     "code": "nl"
    },
    "toEnglish": "nl-en",
-   "fromEnglish": "en-nl"
+   "fromEnglish": "en-nl",
+   "tinyTranslate": "nl"
   },
   {
    "code": "pl",
@@ -420,7 +457,8 @@
     "code": "pl"
    },
    "toEnglish": "pl-en",
-   "fromEnglish": "en-pl"
+   "fromEnglish": "en-pl",
+   "tinyTranslate": "pl"
   },
   {
    "code": "pt",
@@ -431,7 +469,8 @@
     "code": "pt"
    },
    "toEnglish": "pt-en",
-   "fromEnglish": "en-pt"
+   "fromEnglish": "en-pt",
+   "tinyTranslate": "pt"
   },
   {
    "code": "ro",
@@ -442,7 +481,8 @@
     "code": "ro"
    },
    "toEnglish": "ro-en",
-   "fromEnglish": "en-ro"
+   "fromEnglish": "en-ro",
+   "tinyTranslate": "ro"
   },
   {
    "code": "ru",
@@ -453,7 +493,8 @@
     "code": "ru"
    },
    "toEnglish": "ru-en",
-   "fromEnglish": "en-ru"
+   "fromEnglish": "en-ru",
+   "tinyTranslate": "ru"
   },
   {
    "code": "sk",
@@ -464,7 +505,8 @@
     "code": "sk"
    },
    "toEnglish": "sk-en",
-   "fromEnglish": "en-sk"
+   "fromEnglish": "en-sk",
+   "tinyTranslate": "sk"
   },
   {
    "code": "sl",
@@ -475,7 +517,8 @@
     "code": "sl"
    },
    "toEnglish": "sl-en",
-   "fromEnglish": "en-sl"
+   "fromEnglish": "en-sl",
+   "tinyTranslate": "sl"
   },
   {
    "code": "sq",
@@ -486,7 +529,8 @@
     "code": "sq"
    },
    "toEnglish": "sq-en",
-   "fromEnglish": "en-sq"
+   "fromEnglish": "en-sq",
+   "tinyTranslate": "sq"
   },
   {
    "code": "sr",
@@ -497,7 +541,8 @@
     "code": "sr"
    },
    "toEnglish": "hbs-en",
-   "fromEnglish": "en-sr"
+   "fromEnglish": "en-sr",
+   "tinyTranslate": "sr"
   },
   {
    "code": "sv",
@@ -508,7 +553,8 @@
     "code": "sv"
    },
    "toEnglish": "sv-en",
-   "fromEnglish": "en-sv"
+   "fromEnglish": "en-sv",
+   "tinyTranslate": "sv"
   },
   {
    "code": "ta",
@@ -519,7 +565,8 @@
     "code": "ta"
    },
    "toEnglish": "ta-en",
-   "fromEnglish": "en-ta"
+   "fromEnglish": "en-ta",
+   "tinyTranslate": "ta"
   },
   {
    "code": "te",
@@ -530,7 +577,8 @@
     "code": "te"
    },
    "toEnglish": "te-en",
-   "fromEnglish": "en-te"
+   "fromEnglish": "en-te",
+   "tinyTranslate": "te"
   },
   {
    "code": "th",
@@ -541,14 +589,16 @@
     "code": "th"
    },
    "toEnglish": "th-en",
-   "fromEnglish": "en-th"
+   "fromEnglish": "en-th",
+   "tinyTranslate": "th"
   },
   {
    "code": "tl",
    "name": "Filipino",
    "nativeName": "Filipino",
    "toEnglish": "tl-en",
-   "fromEnglish": "en-tl"
+   "fromEnglish": "en-tl",
+   "tinyTranslate": "tl"
   },
   {
    "code": "tr",
@@ -559,7 +609,8 @@
     "code": "tr"
    },
    "toEnglish": "tr-en",
-   "fromEnglish": "en-tr"
+   "fromEnglish": "en-tr",
+   "tinyTranslate": "tr"
   },
   {
    "code": "ug",
@@ -577,7 +628,8 @@
     "code": "uk"
    },
    "toEnglish": "uk-en",
-   "fromEnglish": "en-uk"
+   "fromEnglish": "en-uk",
+   "tinyTranslate": "uk"
   },
   {
    "code": "ur",
@@ -588,7 +640,8 @@
     "code": "ur"
    },
    "toEnglish": "ur-en",
-   "fromEnglish": "en-ur"
+   "fromEnglish": "en-ur",
+   "tinyTranslate": "ur"
   },
   {
    "code": "vi",
@@ -599,7 +652,8 @@
     "code": "vi"
    },
    "toEnglish": "vi-en",
-   "fromEnglish": "en-vi"
+   "fromEnglish": "en-vi",
+   "tinyTranslate": "vi"
   },
   {
    "code": "zh",
@@ -610,7 +664,8 @@
     "code": "zh-Hans"
    },
    "toEnglish": "zh-en",
-   "fromEnglish": "en-zh"
+   "fromEnglish": "en-zh",
+   "tinyTranslate": "zh"
   },
   {
    "code": "zh_hant",
@@ -3025,6 +3080,1115 @@
     "size": 416659,
     "sha256": "324622c18601da5784569eeda74b77e5ae96b164657eb8029a9dabfdcd29803b",
     "unpackedSize": 751671
+   }
+  }
+ },
+ "tinyTranslateRevision": "7a5531ca12c0712394664dd7dc9f94d888c9a6c5",
+ "tinyTranslateCore": {
+  "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/core.ttpack.gz",
+  "size": 25417297,
+  "sha256": "3c018c6c600e34404f85a8b31a82ffb93d2373e8672c84a063d5e667d8221d07",
+  "unpackedSize": 28372828
+ },
+ "tinyTranslate": {
+  "af": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/af.ttpack.gz",
+    "size": 3378230,
+    "sha256": "1c50c538eddd7b4c65b4554a7021914dff49c637142275e00a3911eca68a3d5b",
+    "unpackedSize": 4024416
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/af_in.ttpack.gz",
+    "size": 7003444,
+    "sha256": "40ee684b69312e636ed3ce9d5bdcdd01dfe4371833c9017ac1e3773be3280986",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/af_out.ttpack.gz",
+    "size": 7457792,
+    "sha256": "6a2e733fb192cb4989a45cb5edd88532b7a2e920e49bf6969f3b47d9b6aeb5f0",
+    "unpackedSize": 8545108
+   }
+  },
+  "ar": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ar.ttpack.gz",
+    "size": 3380796,
+    "sha256": "cc9a611be7574da3d8ea77ca47356e18e5be64ace3e485109c7b9d350c00bf50",
+    "unpackedSize": 4086708
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ar_in.ttpack.gz",
+    "size": 7006533,
+    "sha256": "b89ac1b625ec7430fa3131a6201799781b54f1763f7038e4132795b7c339b0d9",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ar_out.ttpack.gz",
+    "size": 7463199,
+    "sha256": "f7e268cd55887c34f28c1a1d0499a204df5459240d51ac75a5e34ee1f1965698",
+    "unpackedSize": 8545108
+   }
+  },
+  "az": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/az.ttpack.gz",
+    "size": 3396273,
+    "sha256": "400d1ef90cdc623fa989a5a81300ecc830772e0e5fd283988df0271720e95354",
+    "unpackedSize": 4057066
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/az_in.ttpack.gz",
+    "size": 7009167,
+    "sha256": "561a0b9bd42479a452adb69fabac2b7967d6ccba9d175944265a4c00a0e6700b",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/az_out.ttpack.gz",
+    "size": 7399683,
+    "sha256": "206e20e7b2924572e62a1701d49f33358919074a25bddd0096b4b6f7348ee656",
+    "unpackedSize": 8545108
+   }
+  },
+  "be": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/be.ttpack.gz",
+    "size": 3406675,
+    "sha256": "40205a7bd3dfda0dc465d2e8883511f086be54678ede862d0f801095a6c0c670",
+    "unpackedSize": 4173213
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/be_in.ttpack.gz",
+    "size": 7012569,
+    "sha256": "4df7a4d19500bb6c18b8dd595888fc0113bb8d177865fec8a36974386139aeb6",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/be_out.ttpack.gz",
+    "size": 7441474,
+    "sha256": "e005e852873f80600f1256f646da0a04c187052e800a67c48693cd847eb4e02b",
+    "unpackedSize": 8545108
+   }
+  },
+  "bg": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/bg.ttpack.gz",
+    "size": 3399875,
+    "sha256": "467aea97c582e6f32a8dcbd4adaef519fb67eab1ea4289e26d10095a04b4985a",
+    "unpackedSize": 4157017
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/bg_in.ttpack.gz",
+    "size": 7016825,
+    "sha256": "acc4b5c47ee2b31615354474b07995e04a646659f1d76ce8c379d9623bb3aacd",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/bg_out.ttpack.gz",
+    "size": 7441896,
+    "sha256": "359bd5fc2e436741e71cd49676db41a17cd1cda920141c4b35cca5f73b680c3d",
+    "unpackedSize": 8545108
+   }
+  },
+  "bn": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/bn.ttpack.gz",
+    "size": 3404511,
+    "sha256": "9a2ab8b8b098c437137695c212310b174f2e0b12503e8434d9654b40789f6fd3",
+    "unpackedSize": 4281692
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/bn_in.ttpack.gz",
+    "size": 7002511,
+    "sha256": "fbdc73ad1d0bc8ef418fbf0f6adcbb151004c21e2bb39b541bca48c1e1c72d00",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/bn_out.ttpack.gz",
+    "size": 7400232,
+    "sha256": "52a924b26525ec59e918bdb158eab3b770c963068543bcff5092c4fdd3955425",
+    "unpackedSize": 8545108
+   }
+  },
+  "bs": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/bs.ttpack.gz",
+    "size": 3387367,
+    "sha256": "165de2d47c04a54f33f694538926e19e04f37b0a6faaf129a378b60fc6c55bbb",
+    "unpackedSize": 4033976
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/bs_in.ttpack.gz",
+    "size": 7009348,
+    "sha256": "8e8a821a35917a56a87cea59b4b5c10fa88a4ec8cac5c2c3e3fcf272b556fa0f",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/bs_out.ttpack.gz",
+    "size": 7440872,
+    "sha256": "477cd7b4eec8fb10b460a12006c1f9d846b4e6d5b6c748c9d411a062b29e7cda",
+    "unpackedSize": 8545108
+   }
+  },
+  "ca": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ca.ttpack.gz",
+    "size": 3379207,
+    "sha256": "287e03a5e920c326419c2357aecd08d9a9e59bc0080e4f597f6985dd9c5c1647",
+    "unpackedSize": 4029156
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ca_in.ttpack.gz",
+    "size": 7015160,
+    "sha256": "fbaecd83a18c0d1d6c02f5c612608d3aa04583ba746bcec339d9e3d0961a9fa2",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ca_out.ttpack.gz",
+    "size": 7456974,
+    "sha256": "696c7ff6806d1282d4499a3de29d5d16f4f67c838805bd2b24edbc5186dac9ec",
+    "unpackedSize": 8545108
+   }
+  },
+  "cs": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/cs.ttpack.gz",
+    "size": 3387294,
+    "sha256": "bcd72682fa74ff3623d0331082a8ffd410b4f3bcc6311bf99c54aa4ef36d802d",
+    "unpackedSize": 4037951
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/cs_in.ttpack.gz",
+    "size": 7015393,
+    "sha256": "21e090e326992b98cd0e0f724da715da2cf4e3b7361b104c1bed3ec6f3f07f54",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/cs_out.ttpack.gz",
+    "size": 7442849,
+    "sha256": "f5be1179af35600a2128b167ffcc7767275bd2b240db4359a86844c05a3dbd1b",
+    "unpackedSize": 8545108
+   }
+  },
+  "da": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/da.ttpack.gz",
+    "size": 3382438,
+    "sha256": "0f1bb9b0743de5274a4189578d3c1e112eb4df74fc8a68b137ad550f033f5c39",
+    "unpackedSize": 4026572
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/da_in.ttpack.gz",
+    "size": 7010287,
+    "sha256": "b6f80fc607b5b578665c3119bd0e8f1be8ad934aa08409e53d2fa1ef88e29466",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/da_out.ttpack.gz",
+    "size": 7458005,
+    "sha256": "180c7895fede420ef9cce4dfdbe364a711b78cb53ed5e4c423269f600097e4c1",
+    "unpackedSize": 8545108
+   }
+  },
+  "de": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/de.ttpack.gz",
+    "size": 3385888,
+    "sha256": "68eef2d582ccda8de1e628a70341afa9b4f3164cdb4e9a030777db12d2acc314",
+    "unpackedSize": 4029415
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/de_in.ttpack.gz",
+    "size": 7011897,
+    "sha256": "4f48f06a4c7837744f7138bdf11f5dba9421872f9c4db6f3e2fd5182250aa809",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/de_out.ttpack.gz",
+    "size": 7467510,
+    "sha256": "61d46dd41b4a443708633ed8f0a98885baa07f71eb721233244b6712c3848e65",
+    "unpackedSize": 8545108
+   }
+  },
+  "el": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/el.ttpack.gz",
+    "size": 3399769,
+    "sha256": "afab1422ae925dc341cd7aba26d6d59d418ad3fb642897eb7e32850c6231e60f",
+    "unpackedSize": 4160624
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/el_in.ttpack.gz",
+    "size": 7019115,
+    "sha256": "a2bba6b0cf6e8f903b8a7665c38232a59976c0fbad6853e249006b8f1f3b6ceb",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/el_out.ttpack.gz",
+    "size": 7450839,
+    "sha256": "159e499042ca73ee93d88c4abe5d27c863deab6617a77dd109156a96259b9fb1",
+    "unpackedSize": 8545108
+   }
+  },
+  "en": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/en.ttpack.gz",
+    "size": 3379341,
+    "sha256": "86a555b72fd433fd9e113449ac5d7ba07de886238d8c4177b2783f7f8fbda34b",
+    "unpackedSize": 4025060
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/en_in.ttpack.gz",
+    "size": 7045355,
+    "sha256": "3fa24794a4f2da8e5e7b62ca816a629f4e8b86a402beae0d3a28f9256f1761f7",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/en_out.ttpack.gz",
+    "size": 7479962,
+    "sha256": "ef7520183495692863a3308e9a60d87630ba10479b420b2e8e224f07fa6fc9a2",
+    "unpackedSize": 8545108
+   }
+  },
+  "es": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/es.ttpack.gz",
+    "size": 3374850,
+    "sha256": "f70a1fdab9269e613a24d3497c784671155c555f718b6a57206e2c78bdbd78d1",
+    "unpackedSize": 4037224
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/es_in.ttpack.gz",
+    "size": 7002879,
+    "sha256": "fc67ac6ea9dcd2037421dc1cbf829be44cce06edd73c5900c8cbbfbc026b2687",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/es_out.ttpack.gz",
+    "size": 7457022,
+    "sha256": "d042d2482d58e3affbfd95600bf3fa679aea2796a3c0d3995ae6c4dfcf2d2d4f",
+    "unpackedSize": 8545108
+   }
+  },
+  "et": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/et.ttpack.gz",
+    "size": 3384703,
+    "sha256": "7fb2235740e1cb35eba22308d46aca6cceae69322c6d0d4f382ccbbaf3e59f14",
+    "unpackedSize": 4032280
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/et_in.ttpack.gz",
+    "size": 7004381,
+    "sha256": "991058982800ea834419dda230ce8b91f125e6dd9d015c8ec94405727586d9ae",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/et_out.ttpack.gz",
+    "size": 7453188,
+    "sha256": "f91927978f70c690669859085b9c19c7a006095856d0020debef326dfbeca682",
+    "unpackedSize": 8545108
+   }
+  },
+  "fa": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/fa.ttpack.gz",
+    "size": 3387800,
+    "sha256": "4e54fa25064250fa130e72dd50092dc7fd685c1a941d633e08ba73c29dac1806",
+    "unpackedSize": 4077261
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/fa_in.ttpack.gz",
+    "size": 6999241,
+    "sha256": "7ada47eaf618a31552e59e5da13bacd062d81ac8d7248aad0fb1d2b242bdfdbc",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/fa_out.ttpack.gz",
+    "size": 7398815,
+    "sha256": "342e7459ba4874ecfcc1be6ae39996a9db6c68c2f37cde3c962f463d2a6dd28e",
+    "unpackedSize": 8545108
+   }
+  },
+  "fi": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/fi.ttpack.gz",
+    "size": 3385707,
+    "sha256": "0aa6af4b1b408a2292d6a99c27b9a8a74c158537d9ccc9ca4b1f7cb0f9e653b2",
+    "unpackedSize": 4035403
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/fi_in.ttpack.gz",
+    "size": 7011030,
+    "sha256": "cab8820cfcbf34858a16458039a0bd4167b7901625703b7f8b479dbd9fa728a2",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/fi_out.ttpack.gz",
+    "size": 7457436,
+    "sha256": "84edc33e31bc9acfd249bf62c22704d6e0f082ef06a5616501f04cd1c8aac8d1",
+    "unpackedSize": 8545108
+   }
+  },
+  "fr": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/fr.ttpack.gz",
+    "size": 3375121,
+    "sha256": "d6d61bb1ebdac4e68388a63154cd3b838e0a003a595183e75dfc4760f6fbd66b",
+    "unpackedSize": 4031552
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/fr_in.ttpack.gz",
+    "size": 7010033,
+    "sha256": "df9a2333679ee259b55b17a6c3b870a6b2cebd1f1cec92476ec0bfb3e7c5ade8",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/fr_out.ttpack.gz",
+    "size": 7452482,
+    "sha256": "4a24d437ff2209d0a3f573276ff98b6f3ea7a4313f207df56cdc48c9832533b6",
+    "unpackedSize": 8545108
+   }
+  },
+  "gl": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/gl.ttpack.gz",
+    "size": 3377528,
+    "sha256": "710f0caa9f5c2f6411806500f5cf38d23f6b84f8d6848e31ecfcdfac2c78aca6",
+    "unpackedSize": 4037140
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/gl_in.ttpack.gz",
+    "size": 7003343,
+    "sha256": "5dc3485e237370b51ea71dbeb5ac9533051428dff4b61ed635dd7e26c5598ec9",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/gl_out.ttpack.gz",
+    "size": 7451432,
+    "sha256": "2401c2908eca54575f60582ae89c1b4230d961b79a594d0af7f4b83e47629cf0",
+    "unpackedSize": 8545108
+   }
+  },
+  "gu": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/gu.ttpack.gz",
+    "size": 3392050,
+    "sha256": "7954e673819410d1c440ef72ec0b398b5cb2056c65b8beb13a5f7af7811c3e98",
+    "unpackedSize": 4211821
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/gu_in.ttpack.gz",
+    "size": 6988932,
+    "sha256": "da725b8fb94f6defdafa6e13e7f7db656ea1e29e3d5f4607c0ec7428948c50b3",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/gu_out.ttpack.gz",
+    "size": 7436269,
+    "sha256": "3e8cdcd8c6638c82dc67aa486b7ed016c39e48f1b691a15c213436cc7a326648",
+    "unpackedSize": 8545108
+   }
+  },
+  "he": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/he.ttpack.gz",
+    "size": 3377565,
+    "sha256": "d9f054b5deaf16aa1f39e1c713f94ca84794f1421de36e8cc99bf9012ef95497",
+    "unpackedSize": 4083280
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/he_in.ttpack.gz",
+    "size": 7016354,
+    "sha256": "dd509728cfadfd89ed341aa63e60b145374b7b95bbb19817c4ee226013be93f5",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/he_out.ttpack.gz",
+    "size": 7461136,
+    "sha256": "d1b9c96bb356974c2f4d1cca8a0e83a0eb57f5d96884bcc487abb5953fb89235",
+    "unpackedSize": 8545108
+   }
+  },
+  "hi": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/hi.ttpack.gz",
+    "size": 3403029,
+    "sha256": "361eda6c85e461f1bfb92988467b4af79526c21c15b31f29b456bb4264abce38",
+    "unpackedSize": 4213352
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/hi_in.ttpack.gz",
+    "size": 7006245,
+    "sha256": "82d1c8ff3802810100791722f37ef6d68ddb6c43486bc7a9a8928ecb3aa76ffa",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/hi_out.ttpack.gz",
+    "size": 7438581,
+    "sha256": "1d8919d12169eb0c711d9654441656276508a2814d582eda6029e57979e30a94",
+    "unpackedSize": 8545108
+   }
+  },
+  "hr": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/hr.ttpack.gz",
+    "size": 3382127,
+    "sha256": "c90c193ac21f422d76549a1bd2a8c4a538634e2f06b44df1c44c0c6edf7a175a",
+    "unpackedSize": 4035695
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/hr_in.ttpack.gz",
+    "size": 7006960,
+    "sha256": "25ea64299fcfe7e976dfc3eba371ee18021cb3a6f189664069c5fac6fc4da07c",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/hr_out.ttpack.gz",
+    "size": 7440552,
+    "sha256": "55b3f708f413d75574e4911b46d1c8532ebce531fda6038062a82537ef61234b",
+    "unpackedSize": 8545108
+   }
+  },
+  "hu": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/hu.ttpack.gz",
+    "size": 3393430,
+    "sha256": "67f9396399992d794bb2bdc08bf49fd715a9c62c780536067b3c6a145fa95112",
+    "unpackedSize": 4048802
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/hu_in.ttpack.gz",
+    "size": 7015104,
+    "sha256": "f6a22586b6f74a925be8de517162f7f64506940dab5a602761e65bb96994ad3b",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/hu_out.ttpack.gz",
+    "size": 7460499,
+    "sha256": "70c56e247cdf01fa69f7f300b015953a92baf6a17d8a382b651ba48764fc7447",
+    "unpackedSize": 8545108
+   }
+  },
+  "id": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/id.ttpack.gz",
+    "size": 3374128,
+    "sha256": "2d71a8b006829ccfc8bd283b66ad8e9d395fd5c85f890c7533a7b8eed4babcff",
+    "unpackedSize": 4023631
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/id_in.ttpack.gz",
+    "size": 7006154,
+    "sha256": "f5f5d558425ef2c9cfc54eaf6f88aa68c9ecda9facc79f0fe5d1bc58cc96c8f4",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/id_out.ttpack.gz",
+    "size": 7401209,
+    "sha256": "767e4406f87f222869a85aaf5c390f61fb8e52ec4202cf1ea89450d0e7c26e39",
+    "unpackedSize": 8545108
+   }
+  },
+  "is": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/is.ttpack.gz",
+    "size": 3386910,
+    "sha256": "18da7ec66d0225f896c73ec37f58a57190805a666ba5f0375f9bfffe1e613c38",
+    "unpackedSize": 4034061
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/is_in.ttpack.gz",
+    "size": 7007167,
+    "sha256": "938e134d6ed812f865dace487fae4b8cb634f1c656312c489ec09bfe68c994bb",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/is_out.ttpack.gz",
+    "size": 7455732,
+    "sha256": "6006255adae1c6002e6033018eedad32c4a9687cc5000d4aebf581d1ea7baf8f",
+    "unpackedSize": 8545108
+   }
+  },
+  "it": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/it.ttpack.gz",
+    "size": 3382260,
+    "sha256": "728eeae1267a79d2ac5392bbd7e77035fd24f529a19302437304709011473caf",
+    "unpackedSize": 4035442
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/it_in.ttpack.gz",
+    "size": 7019381,
+    "sha256": "7159010f4f5ecaf968c3b5a3fe676ac08aac3d2fa24764cbc1ceaea129625e0d",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/it_out.ttpack.gz",
+    "size": 7459229,
+    "sha256": "2bc89a66c6c9c599b956e4d98c8f71e56a98c2a238d27751a97656819fb169c9",
+    "unpackedSize": 8545108
+   }
+  },
+  "ja": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ja.ttpack.gz",
+    "size": 3390188,
+    "sha256": "1ff367141e9bea9ec113537f80625050cc4c384ec892ed69eb4ab0acad2b2f35",
+    "unpackedSize": 4020900
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ja_in.ttpack.gz",
+    "size": 7017503,
+    "sha256": "bf8ad22c849a9dba140421783f6432d2a3ba9414dac5ab67e39d74d58d2e8509",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ja_out.ttpack.gz",
+    "size": 7403329,
+    "sha256": "9ec620aeeb811007208c7bad026794727577853804ef3bb2d53e086eabed7391",
+    "unpackedSize": 8545108
+   }
+  },
+  "kn": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/kn.ttpack.gz",
+    "size": 3396591,
+    "sha256": "3c6b25c660112ec576f6a416615cf0e50148f55df70d4dfc55852eb35c089482",
+    "unpackedSize": 4302792
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/kn_in.ttpack.gz",
+    "size": 6993443,
+    "sha256": "23e9f6ca214d6912926695363580dfdc84d1926255121b657af542d1f8499cee",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/kn_out.ttpack.gz",
+    "size": 7398539,
+    "sha256": "9dc579c3bd7ac91fa31aad6f39950b21aa5221035f31e68a3dddf75cb2d86504",
+    "unpackedSize": 8545108
+   }
+  },
+  "ko": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ko.ttpack.gz",
+    "size": 3385690,
+    "sha256": "b98e4ece7a44846edf5d50cae860072dded40af95c4bddc248e41d298cb68755",
+    "unpackedSize": 4030973
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ko_in.ttpack.gz",
+    "size": 6992363,
+    "sha256": "7ebd1284df8b400b398f9a43e16c989350bac0892f358e0d941761e69d4e3c83",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ko_out.ttpack.gz",
+    "size": 7397950,
+    "sha256": "a467ee11b9a10a9fb939b10bac33e8a9ab407d5aec4fc7382b53f039cad0031f",
+    "unpackedSize": 8545108
+   }
+  },
+  "lt": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/lt.ttpack.gz",
+    "size": 3385021,
+    "sha256": "d78380a63bc7a7021f13070595cd0ab19f4ef15c959d9314ec9ab16a543f56f3",
+    "unpackedSize": 4038333
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/lt_in.ttpack.gz",
+    "size": 7009186,
+    "sha256": "ba958f01daaf74cb51309caf6f3b17be85a442cf6b52312d687de26f5243b7c6",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/lt_out.ttpack.gz",
+    "size": 7440323,
+    "sha256": "8f14825e3d4b78495b49a4a6d734fdc31ad8a055093a33dff9a1a0cafeda8997",
+    "unpackedSize": 8545108
+   }
+  },
+  "lv": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/lv.ttpack.gz",
+    "size": 3386453,
+    "sha256": "f3c1d73c82b9cc93c0965d98eae778f557ef6b32189745746baf238c6061d4bd",
+    "unpackedSize": 4044211
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/lv_in.ttpack.gz",
+    "size": 6991830,
+    "sha256": "a67746fdaa3980eedbbab3db898edfe23400c447488a0a4986bc080a0e9d151c",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/lv_out.ttpack.gz",
+    "size": 7439114,
+    "sha256": "5738768ae7e6cf269120f5f698175ef962409b60f6fe8100a6726ee247e7937a",
+    "unpackedSize": 8545108
+   }
+  },
+  "ml": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ml.ttpack.gz",
+    "size": 3395453,
+    "sha256": "a6486caec9f3c8db177854dccd94d99d00a8ae27686fdfa9f06d91e811c5baed",
+    "unpackedSize": 4332744
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ml_in.ttpack.gz",
+    "size": 6999399,
+    "sha256": "cea9c4be6eadaaa34c8060a5bd20ac07532d85737ea7fb3c6ced9408fce8da6b",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ml_out.ttpack.gz",
+    "size": 7398829,
+    "sha256": "3fca5785e701359a1b91998da1af53b450869c4cb65e88faa8ae03d7575e2b24",
+    "unpackedSize": 8545108
+   }
+  },
+  "mr": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/mr.ttpack.gz",
+    "size": 3401585,
+    "sha256": "6bc009d32213874055cba2c3f89dcc1d142a67c187bc23382b9b1ff8cc9fcbc5",
+    "unpackedSize": 4255157
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/mr_in.ttpack.gz",
+    "size": 6991631,
+    "sha256": "f8baca72e96e7124f22ed50bd9b6a6b79c9acd32e1450e6a19ecf4fdb5f1bf8a",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/mr_out.ttpack.gz",
+    "size": 7438991,
+    "sha256": "077106087fdc0e138087df497f0447ebf78d789a324d421525a10edcf59c3c58",
+    "unpackedSize": 8545108
+   }
+  },
+  "ms": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ms.ttpack.gz",
+    "size": 3374283,
+    "sha256": "9541d55f7658d96472cea286c2d48a89bc5796bc1190d5980b1882096ce13d12",
+    "unpackedSize": 4015434
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ms_in.ttpack.gz",
+    "size": 7012281,
+    "sha256": "e418b3f2e3ee0f664a166ad17d50186fef133b5955245a4dcc08ecbc18085338",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ms_out.ttpack.gz",
+    "size": 7399537,
+    "sha256": "42922f3caa060e83ff968969f9d44b829daa52ac9948e4630db62a8acb81486d",
+    "unpackedSize": 8545108
+   }
+  },
+  "no": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/no.ttpack.gz",
+    "size": 3380034,
+    "sha256": "c7aed085c24e3a5ae9c60f9e73e53fbf3460a23ff12be46cd4ad0d96a7ae5fe8",
+    "unpackedSize": 4017989
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/no_in.ttpack.gz",
+    "size": 7010545,
+    "sha256": "ce62448e58b793445ddfb01dd860e4e129cd952e6d58cb31df1697c4b81d2313",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/no_out.ttpack.gz",
+    "size": 7458621,
+    "sha256": "a8229c1c336d2391733a0b5223f62e297c2bcacefcfefa487325a3a8d08fe7fc",
+    "unpackedSize": 8545108
+   }
+  },
+  "nl": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/nl.ttpack.gz",
+    "size": 3381864,
+    "sha256": "11e4bd63b1479ddb392a3aad91561725d3bfda65dbd3124fe07233c5c98364ac",
+    "unpackedSize": 4027684
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/nl_in.ttpack.gz",
+    "size": 7014683,
+    "sha256": "ec22abd25caf308425b7732896624cb06d701266eec8790d632933f076f610a3",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/nl_out.ttpack.gz",
+    "size": 7460399,
+    "sha256": "fb28fabb8d056606c46918f1089389bf7a05a22abc2b2f5c72d2a96a271c22c0",
+    "unpackedSize": 8545108
+   }
+  },
+  "pl": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/pl.ttpack.gz",
+    "size": 3386460,
+    "sha256": "3ccffe189d7455fd5668598f04297dfdc4cb97b8245a14164cac5bec14d2f870",
+    "unpackedSize": 4042257
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/pl_in.ttpack.gz",
+    "size": 7015779,
+    "sha256": "e82fc8ad2cbb94d491008fc929cc700ec44c20b5f3ea44628f7fd93d974a47af",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/pl_out.ttpack.gz",
+    "size": 7443220,
+    "sha256": "8144e3d18d42bb65d56d0dcd8fe443fe4415093386363f059f84b1990687e83f",
+    "unpackedSize": 8545108
+   }
+  },
+  "pt": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/pt.ttpack.gz",
+    "size": 3380506,
+    "sha256": "ad5524f92d88f98a86a1dc075e95ee1436fee374484844f53730fc1e04922235",
+    "unpackedSize": 4038966
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/pt_in.ttpack.gz",
+    "size": 7018898,
+    "sha256": "549e5cbaee710663cd58c119be3418f218cd1cc7683a198038b124779f4a92df",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/pt_out.ttpack.gz",
+    "size": 7459707,
+    "sha256": "23c5c3123f10efb1a025658994cd70b1b6b8388918509a49971cc972a7048ce7",
+    "unpackedSize": 8545108
+   }
+  },
+  "ro": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ro.ttpack.gz",
+    "size": 3383101,
+    "sha256": "d5b9337b6c9b0ef012f92248419a062b478b798956a00472713a03f7bc79deae",
+    "unpackedSize": 4034402
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ro_in.ttpack.gz",
+    "size": 7017321,
+    "sha256": "268664dcace209706d0b16633ce16afddaa0c6be4984e8d8306d4e068edf9fd4",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ro_out.ttpack.gz",
+    "size": 7449489,
+    "sha256": "3ae647a69a14006904c4e3370c24d230b5ccb9a3995446ecb23374a0b70ff4c9",
+    "unpackedSize": 8545108
+   }
+  },
+  "ru": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ru.ttpack.gz",
+    "size": 3397292,
+    "sha256": "b4041eddecad60c93b49ed906a7a3864a6c6d42451f3082aa15a4e2a1e8d3ed9",
+    "unpackedSize": 4147662
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ru_in.ttpack.gz",
+    "size": 7020295,
+    "sha256": "7de9485f525ab82d7eb09cd00492aa8705fa763337df9c064e31ffeb4a0ea332",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ru_out.ttpack.gz",
+    "size": 7472329,
+    "sha256": "6b6160a7bb3071c0281c5c064c513cce7ca57cc4c08758d91f77141819f72c7b",
+    "unpackedSize": 8545108
+   }
+  },
+  "sk": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/sk.ttpack.gz",
+    "size": 3385979,
+    "sha256": "975473fc544e421830eb13fe68bad88db7a61f7dd6763515062ecd766e9888e5",
+    "unpackedSize": 4037543
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/sk_in.ttpack.gz",
+    "size": 7013771,
+    "sha256": "6f71261f048623c7c859f2f47a854b14f5e2a25e8bbbfb0bcfda5f4cef1bbc6e",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/sk_out.ttpack.gz",
+    "size": 7441522,
+    "sha256": "967261b41a6d37ba9d6532d3795e50ea57f76ddf6a60dd74cda1c6c9af6a3830",
+    "unpackedSize": 8545108
+   }
+  },
+  "sl": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/sl.ttpack.gz",
+    "size": 3380524,
+    "sha256": "696b6770e3502f198fd046bd71e86444bc8da1634dd6678521b129aac32c02be",
+    "unpackedSize": 4036402
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/sl_in.ttpack.gz",
+    "size": 7000951,
+    "sha256": "cd67d7ab356c113384fe8634cd6208f856d05b449c84b60869ad837e4a8a28a3",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/sl_out.ttpack.gz",
+    "size": 7438624,
+    "sha256": "ddee604cdd3c89d3e7b627353ccfbb99d68f87050d0c54b396dcbd9315c59763",
+    "unpackedSize": 8545108
+   }
+  },
+  "sq": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/sq.ttpack.gz",
+    "size": 3382852,
+    "sha256": "b14b1b50d7defb2dcb19e3ce7c69639ce68f80dc38f8ec0d21ef8757ae7c4bc4",
+    "unpackedSize": 4039200
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/sq_in.ttpack.gz",
+    "size": 7005426,
+    "sha256": "6e4cb987c945f367ba01fce663a78e6826e0583ee1265f56ae669ba52361e482",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/sq_out.ttpack.gz",
+    "size": 7435064,
+    "sha256": "8c0af084c93b4321d6ad448755cde2a59d75ae45b6df9597c14217a57b0f868c",
+    "unpackedSize": 8545108
+   }
+  },
+  "sr": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/sr.ttpack.gz",
+    "size": 3392950,
+    "sha256": "84699322230851d4f709873b5ae1dfb752b8513f80d4ef84b745ca871fae7ad5",
+    "unpackedSize": 4104102
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/sr_in.ttpack.gz",
+    "size": 7018944,
+    "sha256": "095d75bdea45981005ca43f9ba65ebb035723e1538e9b657592a0b75d3de8c27",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/sr_out.ttpack.gz",
+    "size": 7453140,
+    "sha256": "30060c0add0e8992e84cf1fff579f526f7a15f8d526a7abf6b6480b6f1b1560e",
+    "unpackedSize": 8545108
+   }
+  },
+  "sv": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/sv.ttpack.gz",
+    "size": 3386586,
+    "sha256": "f00663b3bad07d0a1a0d5d924e54bf4832550be9e3ae70cc251164c77b6f1d4f",
+    "unpackedSize": 4028314
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/sv_in.ttpack.gz",
+    "size": 7013392,
+    "sha256": "a8848e3bcbdff742e7f098f7235a771d96b357a377473f854a5de9796decdcda",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/sv_out.ttpack.gz",
+    "size": 7459740,
+    "sha256": "2239d8db93296a113f84f4c012ff03a5a5ae00576ac043a7e38d766212edadf8",
+    "unpackedSize": 8545108
+   }
+  },
+  "ta": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ta.ttpack.gz",
+    "size": 3396960,
+    "sha256": "45d16374d3617e8913857df7e593417acf3c8f01ff0a954dcb56635f9edb2ac5",
+    "unpackedSize": 4328850
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ta_in.ttpack.gz",
+    "size": 6996051,
+    "sha256": "51ecd2f0f3ca0f25df4170c712f9cda0729408f9f82143225e3561afaf2f008a",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ta_out.ttpack.gz",
+    "size": 7401013,
+    "sha256": "88a4ea5b76cf618f5370eb2785b94e8ac98c49b5a6ae6a368660c55897dc2875",
+    "unpackedSize": 8545108
+   }
+  },
+  "te": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/te.ttpack.gz",
+    "size": 3405337,
+    "sha256": "cdf6f83590fc070edc5b6c4c1bac1eb47ab72ade63359507e030f7a476b4ee91",
+    "unpackedSize": 4293516
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/te_in.ttpack.gz",
+    "size": 6998664,
+    "sha256": "71e5cbfe86f8a091995003d18d619c7ce659b3c1dc3bf0f8603c4a2cf4d8fec9",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/te_out.ttpack.gz",
+    "size": 7398404,
+    "sha256": "511d8605add65de8f0f94a440e9e3a22b9bf79190c50bbfb3b66240231b83840",
+    "unpackedSize": 8545108
+   }
+  },
+  "th": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/th.ttpack.gz",
+    "size": 3412928,
+    "sha256": "c8ee260389223a8b3fb00c782cd6941d6c4f042a93b1994efed2224d644bdd05",
+    "unpackedSize": 4243230
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/th_in.ttpack.gz",
+    "size": 7017665,
+    "sha256": "689ee8fae191b3a12a7ca2aff159bb078c9c9ec8be47b9310ad207fad0023d39",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/th_out.ttpack.gz",
+    "size": 7439551,
+    "sha256": "cc46bf62b2f6fbcc19520fbd4701982944ec574d13e2a80ef717b4724e8bd1ba",
+    "unpackedSize": 8545108
+   }
+  },
+  "tl": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/tl.ttpack.gz",
+    "size": 3377164,
+    "sha256": "c82b97a07a7ff0815a1b6aed4c5dc2a976bf9cbb04e76ddadf8a6a360bc542cf",
+    "unpackedSize": 4022886
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/tl_in.ttpack.gz",
+    "size": 7002192,
+    "sha256": "a708fd33de09245224d961dea2543d61a58b7a95a41de66a10e04c9b48481a45",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/tl_out.ttpack.gz",
+    "size": 7400382,
+    "sha256": "aca4266e2edc82faf39f1ea437d48300cf5cec491ee6026be4b9babb71315241",
+    "unpackedSize": 8545108
+   }
+  },
+  "tr": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/tr.ttpack.gz",
+    "size": 3386264,
+    "sha256": "4b0abd500cf4d40918f9856764c3c5f1d1c1d73fd3cd7a436e6fa21cd154c921",
+    "unpackedSize": 4045751
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/tr_in.ttpack.gz",
+    "size": 6998549,
+    "sha256": "2e46bfab4de68295d6449f9ae988a14d1a82fe09e91d1c04f85ac360cbd26a56",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/tr_out.ttpack.gz",
+    "size": 7404933,
+    "sha256": "333122ab30094812934da6501912ba4cccc2f63b3f7e4eedec7bb1233fc5a5da",
+    "unpackedSize": 8545108
+   }
+  },
+  "uk": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/uk.ttpack.gz",
+    "size": 3388325,
+    "sha256": "3474364633db79a59ebbc6f93a3fea3b02f2498c0d00ddac35c65672daf222c4",
+    "unpackedSize": 4190016
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/uk_in.ttpack.gz",
+    "size": 7006911,
+    "sha256": "9f46461fc7eaa5e3396e16a36b8f52101152a58613296cb2e10dc7ba90cb21b9",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/uk_out.ttpack.gz",
+    "size": 7438969,
+    "sha256": "a3f9720b3ba6e0b397ffe2c866b53e078d2621686c4eea04cbc1d3cc634191c5",
+    "unpackedSize": 8545108
+   }
+  },
+  "ur": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ur.ttpack.gz",
+    "size": 3383618,
+    "sha256": "1ba75d0da261dbe9d50325a256336e5e19606a3c20686ba518e4f6e5e5ef96cf",
+    "unpackedSize": 4081456
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ur_in.ttpack.gz",
+    "size": 7011668,
+    "sha256": "595be19e7c0bcfddce2a1f3a8e16a3daf2d2548b6a02bea562df54acf92e553a",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/ur_out.ttpack.gz",
+    "size": 7440682,
+    "sha256": "586fe42357037f836b73323285357d3e73972d131a2a694af87e3efb4d9e8971",
+    "unpackedSize": 8545108
+   }
+  },
+  "vi": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/vi.ttpack.gz",
+    "size": 3367444,
+    "sha256": "19dc32c9ece14d0aecef3c802caea3bc2c53d232679e41ba8ab4f9b541a68bc8",
+    "unpackedSize": 3999329
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/vi_in.ttpack.gz",
+    "size": 6990790,
+    "sha256": "e5013edce0b8f6eb302b15b13af3d23d974230558c6e3cccf3a46d2d1c6a56cb",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/vi_out.ttpack.gz",
+    "size": 7433852,
+    "sha256": "19a2326ec7ab6ae7d083e4123c60536d4d18effd47d9548582e2b4743e98e5b5",
+    "unpackedSize": 8545108
+   }
+  },
+  "zh": {
+   "lang": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/zh.ttpack.gz",
+    "size": 3374439,
+    "sha256": "d47ae42daf47c09174c355e9b4447f2cc4c7ceed9b3c1acb7d46531b194abaac",
+    "unpackedSize": 3958770
+   },
+   "in": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/zh_in.ttpack.gz",
+    "size": 7000540,
+    "sha256": "a6ed93462a371f4043e5817effe8c952d51cc897709bb680a10576b81e498c73",
+    "unpackedSize": 8017375
+   },
+   "out": {
+    "url": "https://raw.githubusercontent.com/dkaraush/tinytranslate/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/zh_out.ttpack.gz",
+    "size": 7429201,
+    "sha256": "0497c622784db5e61e1d86cf091b9b0b773e5f3c3441b76365717ce78dc34faa",
+    "unpackedSize": 8545108
    }
   }
  }

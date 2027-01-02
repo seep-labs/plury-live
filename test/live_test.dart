@@ -11,6 +11,7 @@ import 'package:plury_live/catalog.dart';
 import 'package:plury_live/engine/live_engine.dart';
 import 'package:plury_live/live_controller.dart';
 import 'package:plury_live/model_store.dart';
+import 'package:plury_live/transcript.dart';
 
 class Recording implements SoundSource {
   Recording(File wav) : _pcm = wav.readAsBytesSync().sublist(44);
@@ -52,6 +53,16 @@ void main() {
       ]),
       throwsA(isA<EngineException>()),
     );
+    await expectLater(
+      TextTranslator.startTinyTranslate(
+        core: '/no.ttpack',
+        srcLang: '/no.ttpack',
+        srcIn: '/no.ttpack',
+        tgtLang: '/no.ttpack',
+        tgtOut: '/no.ttpack',
+      ),
+      throwsA(isA<EngineException>()),
+    );
   });
 
   for (final (to, expected) in [('de', 'Land'), ('fa', 'کشور')]) {
@@ -60,18 +71,26 @@ void main() {
       () async {
         final store = ModelStore(Directory(folder!));
         final pair = LanguagePair(catalog.language('en')!, catalog.language(to)!);
-        await store.download(catalog.packsFor(pair));
+        await store.download(catalog.packsFor(pair, engine: TranslationEngine.mozilla));
 
         final recording = Recording(File('test/data/jfk.wav'));
         final live = LiveController(
           catalog: catalog,
           store: store,
           pair: pair,
+          engine: TranslationEngine.mozilla,
           sound: recording,
           keepScreenOn: (_) async {},
         );
-        final drafts = <String>{};
-        live.addListener(() => drafts.add(live.draftTranslation));
+        final seen = <Sentence, String>{};
+        live.addListener(() {
+          for (final s in live.transcript.sentences) {
+            if (s.translation case final translation?) {
+              final first = seen.putIfAbsent(s, () => translation);
+              expect(translation, first, reason: 'a sentence’s translation must never change once set');
+            }
+          }
+        });
         final time = Stopwatch()..start();
         await live.start();
         await recording.ended.future;
@@ -84,7 +103,7 @@ void main() {
         expect(heard.toLowerCase(), contains('what you can do for your country'));
         expect(live.transcript.sentences.map((s) => s.translation), everyElement(isNotEmpty));
         expect(live.translatedText, contains(expected));
-        expect(drafts.length, greaterThan(2), reason: 'the translation should grow while speaking');
+        expect(seen.length, live.transcript.sentences.length);
         printOnFailure(live.translatedText);
         // ignore: avoid_print
         print('11 s of sound in ${time.elapsedMilliseconds} ms\n${live.translatedText}');

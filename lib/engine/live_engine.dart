@@ -53,7 +53,7 @@ class SpeechRecognizer {
   Future<void> close() => _worker.close();
 }
 
-/// Translates text on its own thread, through a second model when there are two.
+/// Translates text on its own thread, either with TinyTranslate or Mozilla Bergamot.
 class TextTranslator {
   TextTranslator._(this._worker);
 
@@ -61,6 +61,18 @@ class TextTranslator {
     assert(steps.length == 1 || steps.length == 2);
     return TextTranslator._(await _Worker.spawn(_translationWorker, steps));
   }
+
+  static Future<TextTranslator> startTinyTranslate({
+    required String core,
+    required String srcLang,
+    required String srcIn,
+    required String tgtLang,
+    required String tgtOut,
+    int threads = 4,
+    int beam = 4,
+  }) async => TextTranslator._(
+    await _Worker.spawn(_tinyTranslateWorker, (core, srcLang, srcIn, tgtLang, tgtOut, threads, beam)),
+  );
 
   final _Worker _worker;
 
@@ -209,5 +221,33 @@ _Handler _translationWorker(List<TranslatorFiles> steps) {
       return result.toDartString();
     }),
     close: () => translators.forEach(native.translatorFree),
+  );
+}
+
+_Handler _tinyTranslateWorker((String, String, String, String, String, int, int) setup) {
+  final (corePath, srcLang, srcIn, tgtLang, tgtOut, threads, beam) = setup;
+  final translator = _withStrings([corePath, srcLang, srcIn, tgtLang, tgtOut], (s, error) {
+    final core = native.tinyTranslateCoreLoad(s[0], error, _errorLength);
+    if (core == nullptr) throw EngineException(error.toDartString());
+    try {
+      final tr = native.tinyTranslateLoad(core, s[1], s[2], s[3], s[4], error, _errorLength);
+      if (tr == nullptr) throw EngineException(error.toDartString());
+      return tr;
+    } finally {
+      native.tinyTranslateCoreFree(core);
+    }
+  });
+  native.tinyTranslateSetThreads(translator, threads);
+  return (
+    handle: (message) => _withStrings([message as String], (s, _) {
+      final result = native.tinyTranslate(translator, s[0], 0, 0, beam, 0, nullptr);
+      if (result == nullptr) throw EngineException('The text could not be translated');
+      try {
+        return result.toDartString();
+      } finally {
+        native.tinyTranslateStringFree(result);
+      }
+    }),
+    close: () => native.tinyTranslateFree(translator),
   );
 }

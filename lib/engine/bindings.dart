@@ -14,6 +14,10 @@ final class AsrSession extends Opaque {}
 
 final class Translator extends Opaque {}
 
+final class TinyTranslateCore extends Opaque {}
+
+final class TinyTranslateTranslator extends Opaque {}
+
 @Native<Pointer<AsrModels> Function(Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, Size)>(symbol: 'tinyasr_load_file')
 external Pointer<AsrModels> asrLoad(Pointer<Utf8> model, Pointer<Utf8> vad, Pointer<Utf8> error, int errorLength);
 
@@ -78,3 +82,52 @@ external Pointer<Utf8> translate(
 
 @Native<Void Function(Pointer<Translator>)>(symbol: 'pl_translator_free')
 external void translatorFree(Pointer<Translator> translator);
+
+@Native<Pointer<TinyTranslateCore> Function(Pointer<Utf8>, Pointer<Utf8>, Size)>(symbol: 'tinytranslate_core_load_file')
+external Pointer<TinyTranslateCore> tinyTranslateCoreLoad(Pointer<Utf8> path, Pointer<Utf8> error, int errorLength);
+
+@Native<Void Function(Pointer<TinyTranslateCore>)>(symbol: 'tinytranslate_core_free')
+external void tinyTranslateCoreFree(Pointer<TinyTranslateCore> core);
+
+@Native<
+  Pointer<TinyTranslateTranslator> Function(
+    Pointer<TinyTranslateCore>,
+    Pointer<Utf8>,
+    Pointer<Utf8>,
+    Pointer<Utf8>,
+    Pointer<Utf8>,
+    Pointer<Utf8>,
+    Size,
+  )
+>(symbol: 'tinytranslate_load_file')
+external Pointer<TinyTranslateTranslator> tinyTranslateLoad(
+  Pointer<TinyTranslateCore> core,
+  Pointer<Utf8> srcLang,
+  Pointer<Utf8> srcIn,
+  Pointer<Utf8> tgtLang,
+  Pointer<Utf8> tgtOut,
+  Pointer<Utf8> error,
+  int errorLength,
+);
+
+@Native<Void Function(Pointer<TinyTranslateTranslator>)>(symbol: 'tinytranslate_free')
+external void tinyTranslateFree(Pointer<TinyTranslateTranslator> translator);
+
+@Native<Void Function(Pointer<TinyTranslateTranslator>, Uint32)>(symbol: 'tinytranslate_set_threads')
+external void tinyTranslateSetThreads(Pointer<TinyTranslateTranslator> translator, int threads);
+
+@Native<
+  Pointer<Utf8> Function(Pointer<TinyTranslateTranslator>, Pointer<Utf8>, Size, Int, Uint32, Uint16, Pointer<Size>)
+>(symbol: 'tinytranslate_translate')
+external Pointer<Utf8> tinyTranslate(
+  Pointer<TinyTranslateTranslator> translator,
+  Pointer<Utf8> text,
+  int textLen,
+  int isHtml,
+  int beam,
+  int ctrlMask,
+  Pointer<Size> outLen,
+);
+
+@Native<Void Function(Pointer<Utf8>)>(symbol: 'tinytranslate_string_free')
+external void tinyTranslateStringFree(Pointer<Utf8> text);

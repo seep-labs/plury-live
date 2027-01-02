@@ -97,4 +97,17 @@ void main() {
     expect(store.has(p), isFalse);
     expect(stored(), isEmpty);
   });
+
+  test('stores tinytranslate packs with .ttpack ending', () async {
+    final p = ModelPack('tinytranslate/fa', [
+      ModelFile(
+        id: 'tinytranslate/fa/lang',
+        url: Uri.parse('http://127.0.0.1:${server.port}/fa.ttpack.gz'),
+        size: body.length,
+        sha256: sha256.convert(body).toString(),
+      ),
+    ]);
+    await store.download([p]);
+    expect(store.fileFor(p.files.single).path, endsWith('.ttpack'));
+  });
 }

@@ -47,20 +47,24 @@ class LiveController extends ChangeNotifier {
     required this.catalog,
     required this.store,
     required this.pair,
+    this.engine = TranslationEngine.tinyTranslate,
     SoundSource? sound,
     this.keepScreenOn = _keepScreenOn,
+    @visibleForTesting this._recognizer,
+    @visibleForTesting this._translator,
   }) : _sound = sound ?? Microphone();
 
   final Catalog catalog;
   final ModelStore store;
   final LanguagePair pair;
+  final TranslationEngine engine;
   final SoundSource _sound;
   final Future<void> Function(bool on) keepScreenOn;
 
   final transcript = Transcript();
 
-  /// Translation of the sentence still being spoken.
-  String draftTranslation = '';
+  /// Muted live preview of the sentence still being spoken; never replaces finished translations.
+  String livePreview = '';
   LiveState state = LiveState.idle;
   String? error;
 
@@ -72,7 +76,12 @@ class LiveController extends ChangeNotifier {
   StreamSubscription<Uint8List>? _subscription;
 
   final _waiting = Queue<Sentence>();
-  String _translatedDraft = '';
+  String _lastDraft = '';
+  int _quietSteps = 0;
+  String _previewedDraft = '';
+  int _stepsSincePreview = 0;
+  bool _previewDue = false;
+  bool _stalePreview = false;
   Future<void>? _translating;
   Future<void> _recognizing = Future.value();
   final _buffer = BytesBuilder(copy: false);
@@ -80,6 +89,17 @@ class LiveController extends ChangeNotifier {
 
   /// 100 ms of sound per step, so the work between isolates stays small.
   static const _stepBytes = 16000 * 2 ~/ 10;
+
+  /// Finish a sentence after about 1.5 seconds of sound without a change in the draft.
+  @visibleForTesting
+  static const pauseSteps = 15;
+
+  /// How often (in 100 ms sound steps) the muted live preview may refresh while speaking.
+  @visibleForTesting
+  static const previewSteps = 8;
+
+  /// First preview of a new sentence appears after about 0.4 s of speech.
+  static const _firstPreviewSteps = 4;
 
   static Future<void> _keepScreenOn(bool on) => WakelockPlus.toggle(enable: on);
 
@@ -96,6 +116,9 @@ class LiveController extends ChangeNotifier {
         return;
       }
       if (_disposed) return;
+      _lastDraft = transcript.draft;
+      _quietSteps = 0;
+      _stepsSincePreview = 0;
       _subscription = stream.listen(_onSound, onError: (Object e) => _fail(e));
       _setState(LiveState.listening);
       await keepScreenOn(true);
@@ -126,7 +149,10 @@ class LiveController extends ChangeNotifier {
   void clear() {
     transcript.clear();
     _waiting.clear();
-    draftTranslation = _translatedDraft = '';
+    livePreview = '';
+    _lastDraft = _previewedDraft = '';
+    _quietSteps = _stepsSincePreview = 0;
+    _previewDue = _stalePreview = false;
     notifyListeners();
   }
 
@@ -141,15 +167,24 @@ class LiveController extends ChangeNotifier {
       vad: path(catalog.vad, 'model'),
       language: pair.spoken.speechCode!,
     );
-    _translator ??= await TextTranslator.start([
-      for (final pack in pair.translation)
-        TranslatorFiles(
-          model: path(pack, 'model'),
-          sourceVocab: path(pack, pack.file('vocab') != null ? 'vocab' : 'srcVocab'),
-          targetVocab: path(pack, pack.file('vocab') != null ? 'vocab' : 'trgVocab'),
-          shortlist: path(pack, 'lexicalShortlist'),
-        ),
-    ]);
+    _translator ??= switch (catalog.effectiveEngine(pair, engine)) {
+      TranslationEngine.tinyTranslate => await TextTranslator.startTinyTranslate(
+        core: path(catalog.tinyTranslateCore, 'model'),
+        srcLang: path(pair.spoken.tinyTranslate!, 'lang'),
+        srcIn: path(pair.spoken.tinyTranslate!, 'in'),
+        tgtLang: path(pair.read.tinyTranslate!, 'lang'),
+        tgtOut: path(pair.read.tinyTranslate!, 'out'),
+      ),
+      TranslationEngine.mozilla => await TextTranslator.start([
+        for (final pack in pair.translation)
+          TranslatorFiles(
+            model: path(pack, 'model'),
+            sourceVocab: path(pack, pack.file('vocab') != null ? 'vocab' : 'srcVocab'),
+            targetVocab: path(pack, pack.file('vocab') != null ? 'vocab' : 'trgVocab'),
+            shortlist: path(pack, 'lexicalShortlist'),
+          ),
+      ]),
+    };
   }
 
   void _onSound(Uint8List sound) {
@@ -181,47 +216,106 @@ class LiveController extends ChangeNotifier {
   }
 
   void _recognize(Uint8List sound) {
+    final steps = sound.length ~/ _stepBytes;
     _recognizing = _recognizing.then((_) async {
       if (_disposed || error != null) return;
       try {
-        _show(await _recognizer!.push(sound));
+        _show(await _recognizer!.push(sound), steps: steps);
       } catch (e) {
         _fail(e);
       }
     });
   }
 
-  void _show(List<dynamic> events, {bool last = false}) {
-    if (_disposed || (events.isEmpty && !last)) return;
-    final finished = transcript.add(events, last: last);
-    if (finished.isNotEmpty) {
-      finished.first.provisional = draftTranslation;
-      _waiting.addAll(finished);
-      draftTranslation = _translatedDraft = '';
+  void _show(List<dynamic> events, {bool last = false, int steps = 0}) {
+    if (_disposed) return;
+    final finished = events.isEmpty && !last ? <Sentence>[] : transcript.add(events, last: last);
+    final draft = transcript.draft;
+    if (finished.isNotEmpty || draft != _lastDraft || draft.trim().isEmpty) {
+      _lastDraft = draft;
+      _quietSteps = 0;
+    } else if (steps > 0) {
+      _quietSteps += steps;
+      if (_quietSteps >= pauseSteps) {
+        final paused = transcript.finishCommitted();
+        if (paused != null) {
+          finished.add(paused);
+          _lastDraft = transcript.draft;
+          _quietSteps = 0;
+        }
+      }
     }
+
+    final trimmedDraft = transcript.draft.trim();
+    if (finished.isNotEmpty) {
+      // Keep the muted preview visible until the finished sentence translates, avoiding a flash back to dots.
+      _stalePreview = livePreview.isNotEmpty;
+      _previewedDraft = '';
+      _stepsSincePreview = 0;
+      _previewDue = false;
+      _waiting.addAll(finished);
+      _translating ??= _translate();
+    } else if (last || trimmedDraft.isEmpty) {
+      if (_waiting.isEmpty) livePreview = '';
+      _previewedDraft = '';
+      _stepsSincePreview = 0;
+      _previewDue = false;
+    } else if (steps > 0) {
+      _stepsSincePreview += steps;
+      final needed = _previewedDraft.isEmpty ? _firstPreviewSteps : previewSteps;
+      if (_stepsSincePreview >= needed && trimmedDraft != _previewedDraft) {
+        _previewDue = true;
+        _translating ??= _translate();
+      }
+    }
+
+    if (events.isEmpty && !last && finished.isEmpty) return;
     notifyListeners();
-    _translating ??= _translate().whenComplete(() => _translating = null);
   }
 
-  /// Finished sentences first, each once; then the sentence being spoken, skipping versions that are already old.
+  /// Translates finished sentences once each in order, then refreshes the muted live preview at a calm pace.
   Future<void> _translate() async {
-    while (!_disposed && error == null) {
-      try {
+    try {
+      while (!_disposed && error == null) {
         if (_waiting.isNotEmpty) {
           final sentence = _waiting.removeFirst();
           sentence.translation = await _translator!.translate(withWesternDigits(sentence.text));
-        } else {
+          if (_stalePreview) {
+            livePreview = '';
+            _stalePreview = false;
+          }
+          if (!_disposed) notifyListeners();
+        } else if (_previewDue) {
+          _previewDue = false;
           final draft = transcript.draft.trim();
-          if (draft == _translatedDraft) return;
-          final translation = draft.isEmpty ? '' : await _translator!.translate(withWesternDigits(draft));
-          _translatedDraft = draft;
-          // The sentence may have ended meanwhile; its own translation comes next.
-          if (_waiting.isEmpty) draftTranslation = translation;
+          if (draft.isEmpty) {
+            if (livePreview.isNotEmpty) {
+              livePreview = '';
+              if (!_disposed) notifyListeners();
+            }
+            _previewedDraft = '';
+            break;
+          }
+          if (draft == _previewedDraft) break;
+          final preview = await _translator!.translate(withWesternDigits(draft));
+          _previewedDraft = draft;
+          _stepsSincePreview = 0;
+          if (!_disposed && _waiting.isEmpty && transcript.draft.trim().isNotEmpty) {
+            livePreview = preview;
+            _stalePreview = false;
+            notifyListeners();
+          }
+        } else {
+          break;
         }
-      } catch (e) {
-        _fail(e);
       }
-      if (!_disposed) notifyListeners();
+    } catch (e) {
+      _fail(e);
+    } finally {
+      _translating = null;
+      if (!_disposed && error == null && (_waiting.isNotEmpty || _previewDue)) {
+        _translating = _translate();
+      }
     }
   }
 
