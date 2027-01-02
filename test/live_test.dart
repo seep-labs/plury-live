@@ -53,6 +53,16 @@ void main() {
       ]),
       throwsA(isA<EngineException>()),
     );
+    await expectLater(
+      TextTranslator.startTinyTranslate(
+        core: '/no.ttpack',
+        srcLang: '/no.ttpack',
+        srcIn: '/no.ttpack',
+        tgtLang: '/no.ttpack',
+        tgtOut: '/no.ttpack',
+      ),
+      throwsA(isA<EngineException>()),
+    );
   });
 
   for (final (to, expected) in [('de', 'Land'), ('fa', 'کشور')]) {
@@ -61,13 +71,14 @@ void main() {
       () async {
         final store = ModelStore(Directory(folder!));
         final pair = LanguagePair(catalog.language('en')!, catalog.language(to)!);
-        await store.download(catalog.packsFor(pair));
+        await store.download(catalog.packsFor(pair, engine: TranslationEngine.mozilla));
 
         final recording = Recording(File('test/data/jfk.wav'));
         final live = LiveController(
           catalog: catalog,
           store: store,
           pair: pair,
+          engine: TranslationEngine.mozilla,
           sound: recording,
           keepScreenOn: (_) async {},
         );

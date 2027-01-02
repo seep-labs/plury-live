@@ -47,6 +47,7 @@ class LiveController extends ChangeNotifier {
     required this.catalog,
     required this.store,
     required this.pair,
+    this.engine = TranslationEngine.tinyTranslate,
     SoundSource? sound,
     this.keepScreenOn = _keepScreenOn,
     @visibleForTesting this._recognizer,
@@ -56,6 +57,7 @@ class LiveController extends ChangeNotifier {
   final Catalog catalog;
   final ModelStore store;
   final LanguagePair pair;
+  final TranslationEngine engine;
   final SoundSource _sound;
   final Future<void> Function(bool on) keepScreenOn;
 
@@ -165,15 +167,24 @@ class LiveController extends ChangeNotifier {
       vad: path(catalog.vad, 'model'),
       language: pair.spoken.speechCode!,
     );
-    _translator ??= await TextTranslator.start([
-      for (final pack in pair.translation)
-        TranslatorFiles(
-          model: path(pack, 'model'),
-          sourceVocab: path(pack, pack.file('vocab') != null ? 'vocab' : 'srcVocab'),
-          targetVocab: path(pack, pack.file('vocab') != null ? 'vocab' : 'trgVocab'),
-          shortlist: path(pack, 'lexicalShortlist'),
-        ),
-    ]);
+    _translator ??= switch (catalog.effectiveEngine(pair, engine)) {
+      TranslationEngine.tinyTranslate => await TextTranslator.startTinyTranslate(
+        core: path(catalog.tinyTranslateCore, 'model'),
+        srcLang: path(pair.spoken.tinyTranslate!, 'lang'),
+        srcIn: path(pair.spoken.tinyTranslate!, 'in'),
+        tgtLang: path(pair.read.tinyTranslate!, 'lang'),
+        tgtOut: path(pair.read.tinyTranslate!, 'out'),
+      ),
+      TranslationEngine.mozilla => await TextTranslator.start([
+        for (final pack in pair.translation)
+          TranslatorFiles(
+            model: path(pack, 'model'),
+            sourceVocab: path(pack, pack.file('vocab') != null ? 'vocab' : 'srcVocab'),
+            targetVocab: path(pack, pack.file('vocab') != null ? 'vocab' : 'trgVocab'),
+            shortlist: path(pack, 'lexicalShortlist'),
+          ),
+      ]),
+    };
   }
 
   void _onSound(Uint8List sound) {

@@ -17,8 +17,8 @@ void main(List<String> args) => build(args, (input, output) async {
   final cargoDir = '${work.path}cargo';
   await _run(
     'cargo',
-    ['rustc', '--release', '--features', 'c-api', '--crate-type', 'staticlib', '--target', target.rust],
-    root.resolve('third_party/tinyasr/').toFilePath(),
+    ['rustc', '--release', '--crate-type', 'staticlib', '--target', target.rust],
+    root.resolve('native/rust/').toFilePath(),
     {
       ...target.environment,
       'CARGO_TARGET_DIR': cargoDir,
@@ -36,7 +36,7 @@ void main(List<String> args) => build(args, (input, output) async {
     [
       '-S', native, '-B', cmakeDir, '-G', 'Ninja', //
       '-DCMAKE_BUILD_TYPE=Release',
-      '-DTINYASR_LIBRARY=$cargoDir/${target.rust}/release/libtinyasr.a',
+      '-DTINYASR_LIBRARY=$cargoDir/${target.rust}/release/libplury_rust.a',
       ...target.cmake,
     ],
     native,
@@ -53,7 +53,7 @@ void main(List<String> args) => build(args, (input, output) async {
     ),
   );
   output.dependencies.addAll([
-    for (final folder in ['native/', 'third_party/tinyasr/src/'])
+    for (final folder in ['native/', 'third_party/tinyasr/src/', 'third_party/tinytranslate/src/'])
       for (final file in Directory.fromUri(root.resolve(folder)).listSync(recursive: true))
         if (file is File) file.uri,
     root.resolve('tool/fetch_engine.sh'),
@@ -68,6 +68,7 @@ void main(List<String> args) => build(args, (input, output) async {
     case OS.android when arch == Architecture.arm64:
       // <ndk>/toolchains/llvm/prebuilt/<host>/bin/clang
       final compiler = code.cCompiler!.compiler.toFilePath();
+      final bin = compiler.substring(0, compiler.lastIndexOf('/'));
       final ndk = compiler.substring(0, compiler.indexOf('/toolchains/llvm/'));
       return (
         name: 'android-arm64',
@@ -78,7 +79,9 @@ void main(List<String> args) => build(args, (input, output) async {
           '-DANDROID_PLATFORM=android-${code.android.targetNdkApi}',
           '-DANDROID_STL=c++_static',
         ],
-        environment: {},
+        environment: {
+          'CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER': '$bin/aarch64-linux-android${code.android.targetNdkApi}-clang',
+        },
       );
     case OS.iOS when arch == Architecture.arm64:
       final simulator = code.iOS.targetSdk == IOSSdk.iPhoneSimulator;

@@ -8,12 +8,22 @@ void main() {
   final catalog = Catalog.parse(File('assets/catalog.json').readAsStringSync());
   LanguagePair pair(String from, String to) => LanguagePair(catalog.language(from)!, catalog.language(to)!);
 
-  test('needs one translation model to or from English, two otherwise', () {
-    List<String> packs(String from, String to) => [for (final p in catalog.packsFor(pair(from, to))) p.id];
-    expect(packs('fa', 'en'), ['vad', 'speech/fa', 'translation/fa-en']);
-    expect(packs('en', 'de'), ['vad', 'speech/en-es-it-pt', 'translation/en-de']);
-    expect(packs('fa', 'de'), ['vad', 'speech/fa', 'translation/fa-en', 'translation/en-de']);
-  });
+  test(
+    'needs one translation model to or from English, two otherwise for Mozilla, and modular packs for TinyTranslate',
+    () {
+      List<String> mozillaPacks(String from, String to) => [
+        for (final p in catalog.packsFor(pair(from, to), engine: TranslationEngine.mozilla)) p.id,
+      ];
+      expect(mozillaPacks('fa', 'en'), ['vad', 'speech/fa', 'translation/fa-en']);
+      expect(mozillaPacks('en', 'de'), ['vad', 'speech/en-es-it-pt', 'translation/en-de']);
+      expect(mozillaPacks('fa', 'de'), ['vad', 'speech/fa', 'translation/fa-en', 'translation/en-de']);
+
+      List<String> tinyPacks(String from, String to) => [for (final p in catalog.packsFor(pair(from, to))) p.id];
+      expect(tinyPacks('fa', 'de'), ['vad', 'speech/fa', 'tinytranslate/core', 'tinytranslate/fa', 'tinytranslate/de']);
+      // Languages without a TinyTranslate pack fall back to Mozilla.
+      expect(tinyPacks('en', 'eu'), ['vad', 'speech/en-es-it-pt', 'translation/en-eu']);
+    },
+  );
 
   test('offers a language only where a model exists', () {
     final azerbaijani = catalog.language('az')!; // no released model into English
@@ -44,5 +54,7 @@ void main() {
     expect(catalog.describe(catalog.packs['speech/fr-de']!), 'Speech: French, German');
     expect(catalog.describe(catalog.packs['translation/en-fa']!), 'English to Persian');
     expect(catalog.describe(catalog.packs['translation/hbs-en']!), 'Bosnian, Croatian, Serbian to English');
+    expect(catalog.describe(catalog.tinyTranslateCore), 'TinyTranslate core');
+    expect(catalog.describe(catalog.packs['tinytranslate/fa']!), 'TinyTranslate: Persian');
   });
 }

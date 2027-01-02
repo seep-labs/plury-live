@@ -24,9 +24,13 @@ class ModelStore extends ChangeNotifier {
   HttpClientRequest? _request;
 
   /// The unpacked file. Its name holds the checksum, so a newer model in an app update is downloaded again.
-  /// The translation engine goes by the endings.
+  /// The translation engines go by the endings.
   File fileFor(ModelFile file) {
-    final ending = file.id.toLowerCase().endsWith('vocab') ? 'spm' : 'bin';
+    final ending = file.id.toLowerCase().endsWith('vocab')
+        ? 'spm'
+        : file.url.path.endsWith('.ttpack.gz')
+        ? 'ttpack'
+        : 'bin';
     return File('${folder.path}/${file.id}.${file.sha256.substring(0, 12)}.$ending');
   }
 
@@ -84,6 +88,7 @@ class ModelStore extends ChangeNotifier {
         throw HttpException('The server answered ${response.statusCode}', uri: file.url);
       }
       var received = 0;
+      var unflushed = 0;
       Digest? digest;
       final hash = sha256.startChunkedConversion(
         ChunkedConversionSink.withCallback((digests) => digest = digests.single),
@@ -96,7 +101,11 @@ class ModelStore extends ChangeNotifier {
         if (received > file.size) throw HttpException('The file is larger than expected', uri: file.url);
         hash.add(chunk);
         unpack.add(chunk);
-        await out.flush();
+        unflushed += chunk.length;
+        if (unflushed >= 1 << 20) {
+          await out.flush();
+          unflushed = 0;
+        }
         onProgress(received);
       }
       hash.close();
@@ -104,6 +113,7 @@ class ModelStore extends ChangeNotifier {
         throw HttpException('The downloaded file is damaged', uri: file.url);
       }
       unpack.close();
+      await out.flush();
       await out.close();
       await partial.rename(target.path);
     } finally {

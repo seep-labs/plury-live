@@ -15,6 +15,7 @@ import 'feedback_page.dart';
 import 'format.dart';
 import 'language_picker.dart';
 import 'live_page.dart';
+import 'settings_page.dart';
 
 /// The first screen: choose two languages, download their models, start.
 class LanguagesPage extends StatefulWidget {
@@ -38,6 +39,7 @@ class LanguagesPage extends StatefulWidget {
 class _LanguagesPageState extends State<LanguagesPage> {
   late Language? _spoken = widget.catalog.language(widget.preferences.getString('spoken'));
   late Language? _read = widget.catalog.language(widget.preferences.getString('read'));
+  late TranslationEngine _engine = TranslationEngine.parse(widget.preferences.getString('engine'));
   int? _received;
   String? _error;
 
@@ -60,8 +62,17 @@ class _LanguagesPageState extends State<LanguagesPage> {
         for (final l in widget.catalog.languages)
           if (spoken ? l.canBeSpoken : l.canBeRead) l,
       ],
-      onPhone: (l) =>
+      onPhone: (l) => switch (_engine) {
+        TranslationEngine.tinyTranslate =>
+          l.tinyTranslate != null
+              ? widget.store.has(widget.catalog.tinyTranslateCore) &&
+                    widget.store.has(l.tinyTranslate!) &&
+                    (!spoken || widget.store.has(l.speech!))
+              : (spoken ? [l.speech!, ?l.toEnglish] : [?l.fromEnglish]).every(widget.store.has) &&
+                    !(l.isEnglish && !spoken),
+        TranslationEngine.mozilla =>
           (spoken ? [l.speech!, ?l.toEnglish] : [?l.fromEnglish]).every(widget.store.has) && !(l.isEnglish && !spoken),
+      },
       selected: spoken ? _spoken : _read,
     );
     if (chosen == null || !mounted) return;
@@ -119,10 +130,18 @@ class _LanguagesPageState extends State<LanguagesPage> {
     if (mounted) setState(() => _received = null);
   }
 
+  void _setEngine(TranslationEngine engine) {
+    setState(() {
+      _engine = engine;
+      _error = null;
+    });
+    unawaited(widget.preferences.setString('engine', engine.id));
+  }
+
   void _start(LanguagePair pair) {
     _open(
       LivePage(
-        controller: LiveController(catalog: widget.catalog, store: widget.store, pair: pair),
+        controller: LiveController(catalog: widget.catalog, store: widget.store, pair: pair, engine: _engine),
         feedback: widget.feedback,
         preferences: widget.preferences,
       ),
@@ -151,6 +170,15 @@ class _LanguagesPageState extends State<LanguagesPage> {
                         children: [
                           const PluryLiveLogo(),
                           const Spacer(),
+                          IconButton(
+                            tooltip: 'Settings',
+                            icon: const Icon(Icons.tune),
+                            onPressed: _downloading
+                                ? null
+                                : () => _open(
+                                    SettingsPage(catalog: widget.catalog, engine: _engine, onChanged: _setEngine),
+                                  ),
+                          ),
                           IconButton(
                             tooltip: 'Downloaded languages',
                             icon: const Icon(Icons.download_done),
@@ -247,7 +275,8 @@ class _LanguagesPageState extends State<LanguagesPage> {
   }
 
   List<Widget> _action(LanguagePair pair) {
-    final missing = widget.store.missing(widget.catalog.packsFor(pair));
+    final activeEngine = widget.catalog.effectiveEngine(pair, _engine);
+    final missing = widget.store.missing(widget.catalog.packsFor(pair, engine: activeEngine));
     final size = missing.fold(0, (sum, pack) => sum + pack.size);
     if (_received case final received?) {
       return [
@@ -277,13 +306,15 @@ class _LanguagesPageState extends State<LanguagesPage> {
           label: Text('Download (${megabytes(size)})'),
         ),
       const SizedBox(height: 16),
+      if (activeEngine == TranslationEngine.mozilla && _engine == TranslationEngine.mozilla)
+        const _Note(icon: Icons.tune, text: 'Using Mozilla (Fast). Change in Settings.'),
       _Note(
         icon: Icons.lock_outline,
         text: missing.isEmpty
             ? 'Works offline. What you say stays on your phone.'
             : 'You need the internet once. After that it works offline, and what you say stays on your phone.',
       ),
-      if (pair.goesThroughEnglish)
+      if (activeEngine == TranslationEngine.mozilla && pair.goesThroughEnglish)
         _Note(
           icon: Icons.alt_route,
           text:

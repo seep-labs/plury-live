@@ -36,3 +36,4 @@ local.properties
 # Fetched by tool/fetch_engine.sh
 /third_party/translations/
 /third_party/pcre2/
+/third_party/tinytranslate/
